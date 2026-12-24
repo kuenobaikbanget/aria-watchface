@@ -4,5 +4,5 @@
     <string name="style_preset_name">Style</string>
     <string name="style_acid_pop">Acid Pop</string>
     <string name="style_nothing_mono">Nothing Mono</string>
-    <string name="complication_slot_right_name">Right Pill</string>
+    <string name="complication_slot_center_name">Center Slot</string>
 </resources>
