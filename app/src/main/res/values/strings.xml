@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Idol Dot Matrix</string>
+    <string name="style_preset_name">Style</string>
+    <string name="style_acid_pop">Acid Pop</string>
+    <string name="style_nothing_mono">Nothing Mono</string>
+    <string name="complication_slot_right_name">Right Pill</string>
+</resources>
