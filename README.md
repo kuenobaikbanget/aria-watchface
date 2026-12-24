@@ -7,12 +7,12 @@ Standalone pure-XML **Watch Face Format v2 (Wear OS 5)** watch face targeting **
 - **Pure WFF v2 (`hasCode="false"`)**: Zero Kotlin/Java runtime bytecode — rendered natively by Wear OS 5.
 - **Custom 5×7 Circular Dot-Matrix Font (`res/font/ndot.ttf`)**: Tabular circular dot-matrix digits (`0`–`9` + `:`) with full 12h/24h support (`[IS_24_HOUR_MODE]`) and subtle 1Hz colon pulse in Interactive mode (steady in AOD).
 - **Pure Typographic Bottom UI (Zero Chips / Zero Boxes)**:
-  - Dead-centered Swiss/Nothing typographic readout (`86% / 28°C / 6.4K`) with accent slashes and strong drop shadows over a clean subtle lower scrim.
-  - Transparent customizable center **`ComplicationSlot`** (`slotId="1"`, `SHORT_TEXT` / `RANGED_VALUE` / `EMPTY` with live WFF v2 weather temperature fallback).
+  - Dead-centered Swiss/Nothing typographic readout (`[icon] 86% / [icon] 2/5 / [icon] 6.4K`) with tiny crisp geometric icons (battery, complication glyph, staircase steps), accent slashes and strong drop shadows over a clean subtle lower scrim.
+  - Transparent customizable center **`ComplicationSlot`** (`slotId="1"`, `SHORT_TEXT` / `RANGED_VALUE` / `GOAL_PROGRESS` / `MONOCHROMATIC_IMAGE` / `SMALL_IMAGE` / `EMPTY`) with a dedicated **Todoist** handler: `DayProgressService` (SHORT_TEXT) as primary provider, `ShortcutService` (MONOCHROMATIC_IMAGE) as secondary, and a live WFF v2 weather temperature fallback (`[ic_weather] 28°C`) when left `EMPTY`.
   - Razor-thin `140×4` dynamic battery progress bar centered below the readout.
 - **Native WFF v2 Wrist-Tilt Motion (0% AOD Overhead)**:
   - **3D Wrist-Tilt Parallax**: Oversized `480×480` portrait backgrounds (`x="-15" y="-15"`) shifted smoothly by `±12px` via `<Gyro>` with zero black edge leaks.
-  - **Holographic Foil Tilt Shimmer**: `650×450` diagonal iridescent (`holo_shimmer_acid.png`) and silvery-white glass (`holo_shimmer_mono.png`) overlays sweeping `±130px` and modulating opacity from near-invisible (`15`) when flat up to glossy sheen (`135`) on wrist tilt.
+  - **Holographic Foil Tilt Shimmer**: `650×450` diagonal iridescent (`holo_shimmer_acid.png`) and silvery-white glass (`holo_shimmer_mono.png`) overlays sweeping `±130px`. The foil band is a delicate thin glint (~28px wide vs the old cloudy ~220px band), modulating opacity from near-invisible (`3`) when flat up to a refined luxury glint (`52` Acid Pop / `48` Nothing Mono) on wrist tilt — never washing out the portrait.
 - **Two On-Watch Style Presets (`style_preset`)**:
   - **Acid Pop** (default): Vibrant portrait, Acid Lime (`#E7FF5B`) hours, slashes & battery bar, Hot Pink (`#FF4F8B`) colon & date dot, iridescent holographic foil shimmer.
   - **Nothing Mono**: Low-saturation industrial monochrome portrait, White (`#FFFFFF`) digits & battery bar, Nothing Red (`#D71921`) colon, date dot & slashes, silvery glass specular shimmer.
@@ -50,4 +50,4 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 1. Long-press the current watch face on Xiaomi Watch 2 Pro and select **Idol Dot Matrix** (or scroll to **Add more**).
 2. Tap **Customize**:
    - **Style**: Switch between **Acid Pop** and **Nothing Mono**.
-   - **Center Slot**: Assign any Wear OS complication (Weather, Calendar, Timer, Notifications, Heart Rate, etc.), or leave it empty to show built-in live Wear OS 5 Weather.
+   - **Center Slot**: Todoist is the preferred provider out of the box (day progress + shortcut icon). Assign any other Wear OS complication (Weather, Calendar, Timer, Notifications, Heart Rate, etc.), or leave it empty to show built-in live Wear OS 5 Weather.

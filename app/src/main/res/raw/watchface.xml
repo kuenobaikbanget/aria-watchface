@@ -36,16 +36,16 @@
                         </PartImage>
                     </Group>
 
-                    <!-- Holographic Foil Tilt Shimmer (subtle ~15 alpha when flat, sweeping +/-130px & rising up to ~135 alpha on wrist tilt; 0% AOD overhead) -->
+                    <!-- Holographic Foil Tilt Shimmer (delicate thin glint: near-invisible alpha 3 when flat, sweeping +/-130px & peaking at ~52 alpha on wrist tilt; 0% AOD overhead) -->
                     <Group name="acid_holo_layer" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="-100" y="0" width="650" height="450" alpha="15">
+                        <PartImage x="-100" y="0" width="650" height="450" alpha="3">
                             <Gyro
                                 x="clamp([ACCELEROMETER_ANGLE_X] * 3.2 + [ACCELEROMETER_ANGLE_Y] * 1.4, -130, 130)" />
                             <Transform
                                 target="alpha"
                                 mode="TO"
-                                value="15 + clamp((abs([ACCELEROMETER_ANGLE_X]) + abs([ACCELEROMETER_ANGLE_Y])) * 2.4, 0, 120)" />
+                                value="3 + clamp((abs([ACCELEROMETER_ANGLE_X]) + abs([ACCELEROMETER_ANGLE_Y])) * 1.2, 0, 49)" />
                             <Image resource="holo_shimmer_acid" />
                         </PartImage>
                     </Group>
@@ -117,16 +117,16 @@
                     <!-- Pure Typographic Bottom Accent Slashes & Razor-Thin Battery Progress Bar (Active only; zero boxes/chips) -->
                     <Group name="acid_bottom_accents" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <!-- Left Slash / (centerX=184, mirrored with Right Slash at centerX=266 around 225) -->
-                        <PartText x="176" y="344" width="16" height="32">
+                        <!-- Left Slash / (centerX=163, mirrored with Right Slash at centerX=287 around 225; clear of the 96px center slot tap bbox x=177..273) -->
+                        <PartText x="155" y="344" width="16" height="32">
                             <Text align="CENTER">
                                 <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFE7FF5B">
                                     <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">/</Shadow>
                                 </Font>
                             </Text>
                         </PartText>
-                        <!-- Right Slash / (centerX=266) -->
-                        <PartText x="258" y="344" width="16" height="32">
+                        <!-- Right Slash / (centerX=287) -->
+                        <PartText x="279" y="344" width="16" height="32">
                             <Text align="CENTER">
                                 <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFE7FF5B">
                                     <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">/</Shadow>
@@ -167,16 +167,16 @@
                         </PartImage>
                     </Group>
 
-                    <!-- Glass Specular Tilt Shimmer (silvery-white sheen, 0% AOD overhead) -->
+                    <!-- Glass Specular Tilt Shimmer (delicate thin silvery glint: near-invisible alpha 3 when flat, peaking at ~48 alpha on wrist tilt; 0% AOD overhead) -->
                     <Group name="mono_holo_layer" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="-100" y="0" width="650" height="450" alpha="15">
+                        <PartImage x="-100" y="0" width="650" height="450" alpha="3">
                             <Gyro
                                 x="clamp([ACCELEROMETER_ANGLE_X] * 3.2 + [ACCELEROMETER_ANGLE_Y] * 1.4, -130, 130)" />
                             <Transform
                                 target="alpha"
                                 mode="TO"
-                                value="15 + clamp((abs([ACCELEROMETER_ANGLE_X]) + abs([ACCELEROMETER_ANGLE_Y])) * 2.4, 0, 120)" />
+                                value="3 + clamp((abs([ACCELEROMETER_ANGLE_X]) + abs([ACCELEROMETER_ANGLE_Y])) * 1.1, 0, 45)" />
                             <Image resource="holo_shimmer_mono" />
                         </PartImage>
                     </Group>
@@ -248,16 +248,16 @@
                     <!-- Pure Typographic Bottom Accent Slashes (Nothing Red) & Crisp White Battery Progress Bar -->
                     <Group name="mono_bottom_accents" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <!-- Left Slash / -->
-                        <PartText x="176" y="344" width="16" height="32">
+                        <!-- Left Slash / (centerX=163) -->
+                        <PartText x="155" y="344" width="16" height="32">
                             <Text align="CENTER">
                                 <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFD71921">
                                     <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">/</Shadow>
                                 </Font>
                             </Text>
                         </PartText>
-                        <!-- Right Slash / -->
-                        <PartText x="258" y="344" width="16" height="32">
+                        <!-- Right Slash / (centerX=287) -->
+                        <PartText x="279" y="344" width="16" height="32">
                             <Text align="CENTER">
                                 <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFD71921">
                                     <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">/</Shadow>
@@ -285,12 +285,15 @@
             </ListOption>
         </ListConfiguration>
 
-        <!-- Pure Typographic Bottom Row: Left Battery & Right Compact Steps (Active only; zero boxes/chips) -->
+        <!-- Pure Typographic Bottom Row: Battery & Steps with tiny geometric icons (Active only; zero boxes/chips) -->
         <Group name="active_bottom_typo_sides" x="0" y="0" width="450" height="450">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <!-- Left Column: Battery Percentage (x=92..168, right-aligned cleanly before left slash at 184) -->
-            <PartText x="92" y="344" width="76" height="32">
-                <Text align="END">
+            <!-- Left Column: Battery icon (x=80..98) + percentage (x=102..150, fits 100%) before left slash at centerX=163 -->
+            <PartImage x="80" y="351" width="18" height="18">
+                <Image resource="ic_battery_sm" />
+            </PartImage>
+            <PartText x="102" y="344" width="48" height="32">
+                <Text align="START" ellipsis="TRUE">
                     <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
                         <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
                             <Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
@@ -299,13 +302,16 @@
                 </Text>
             </PartText>
 
-            <!-- Right Column: Compact Step Count (x=282..358, left-aligned cleanly after right slash at 266; 6.4K / 12.4K >= 1000) -->
+            <!-- Right Column: Steps icon (x=301..319) + compact count (x=323..375, fits 15.2K) after right slash at centerX=287; 6.4K / 12.4K >= 1000 -->
+            <PartImage x="301" y="351" width="18" height="18">
+                <Image resource="ic_steps" />
+            </PartImage>
             <Condition>
                 <Expressions>
                     <Expression name="steps_thousands"><![CDATA[[STEP_COUNT] >= 1000]]></Expression>
                 </Expressions>
                 <Compare expression="steps_thousands">
-                    <PartText x="282" y="344" width="76" height="32">
+                    <PartText x="323" y="344" width="52" height="32">
                         <Text align="START" ellipsis="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
                                 <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
@@ -316,7 +322,7 @@
                     </PartText>
                 </Compare>
                 <Default>
-                    <PartText x="282" y="344" width="76" height="32">
+                    <PartText x="323" y="344" width="52" height="32">
                         <Text align="START" ellipsis="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
                                 <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
@@ -329,53 +335,199 @@
             </Condition>
         </Group>
 
-        <!-- Center Column: Completely Transparent Customizable Wear OS Complication Slot (x=192..258, dead-centered at 225; zero box/border) -->
+        <!-- Center Column: Transparent Customizable Complication Slot with dedicated Todoist handler (tap bbox x=177..273, y=338..382, dead-centered at 225; zero box/border) -->
         <ComplicationSlot
             slotId="1"
             name="center_typo_slot"
             displayName="complication_slot_center_name"
-            x="192"
-            y="344"
-            width="66"
-            height="32"
-            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY"
+            x="177"
+            y="338"
+            width="96"
+            height="44"
+            supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY"
             isCustomizable="TRUE">
             <Variant mode="AMBIENT" target="alpha" value="0" />
+            <!-- Todoist preferred: DayProgress (SHORT_TEXT) first, Shortcut (MONOCHROMATIC_IMAGE) second; EMPTY system fallback keeps the live weather readout -->
             <DefaultProviderPolicy
                 defaultSystemProvider="EMPTY"
-                defaultSystemProviderType="EMPTY" />
+                defaultSystemProviderType="EMPTY"
+                primaryProvider="com.todoist/com.todoist.complication.DayProgressService"
+                primaryProviderType="SHORT_TEXT"
+                secondaryProvider="com.todoist/com.todoist.complication.ShortcutService"
+                secondaryProviderType="MONOCHROMATIC_IMAGE" />
             <BoundingRoundBox
                 x="0"
                 y="0"
-                width="66"
-                height="32"
-                cornerRadius="6"
+                width="96"
+                height="44"
+                cornerRadius="8"
                 outlinePadding="2" />
 
+            <!-- SHORT_TEXT: [mono icon] + text; icon zone shifts with text length so the pair stays optically centered, and an empty icon simply leaves clean space -->
             <Complication type="SHORT_TEXT">
-                <PartText x="0" y="0" width="66" height="32">
-                    <Text align="CENTER" ellipsis="TRUE">
-                        <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
-                            <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
-                                <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                            </Shadow>
-                        </Font>
-                    </Text>
-                </PartText>
+                <Condition>
+                    <Expressions>
+                        <Expression name="st_long"><![CDATA[textLength([COMPLICATION.TEXT]) > 3]]></Expression>
+                    </Expressions>
+                    <Compare expression="st_long">
+                        <PartImage x="14" y="13" width="18" height="18" tintColor="#FFFFFFFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="36" y="6" width="60" height="32">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartImage x="26" y="13" width="18" height="18" tintColor="#FFFFFFFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="48" y="6" width="48" height="32">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
             </Complication>
 
+            <!-- RANGED_VALUE: [mono icon] + text, formatted value/max when text is empty, plus a subtle thin progress underline beneath the value -->
             <Complication type="RANGED_VALUE">
-                <PartText x="0" y="0" width="66" height="32">
-                    <Text align="CENTER" ellipsis="TRUE">
-                        <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
-                            <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
-                                <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                            </Shadow>
-                        </Font>
-                    </Text>
-                </PartText>
+                <Condition>
+                    <Expressions>
+                        <Expression name="rv_empty"><![CDATA[textLength([COMPLICATION.TEXT]) == 0]]></Expression>
+                        <Expression name="rv_long"><![CDATA[textLength([COMPLICATION.TEXT]) > 3]]></Expression>
+                    </Expressions>
+                    <Compare expression="rv_empty">
+                        <PartImage x="8" y="13" width="18" height="18" tintColor="#FFFFFFFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="30" y="6" width="66" height="32">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
+                                        <Template>%d/%d<Parameter expression="round([COMPLICATION.RANGED_VALUE_VALUE])" /><Parameter expression="round([COMPLICATION.RANGED_VALUE_MAX])" /></Template>
+                                    </Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Compare expression="rv_long">
+                        <PartImage x="14" y="13" width="18" height="18" tintColor="#FFFFFFFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="36" y="6" width="60" height="32">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartImage x="26" y="13" width="18" height="18" tintColor="#FFFFFFFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="48" y="6" width="48" height="32">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+                <PartDraw x="24" y="34" width="48" height="2">
+                    <RoundRectangle x="0" y="0" width="48" height="2" cornerRadiusX="1" cornerRadiusY="1">
+                        <Transform
+                            target="width"
+                            mode="TO"
+                            value="clamp(round(48 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000)), 2, 48)" />
+                        <Fill color="#66FFFFFF" />
+                    </RoundRectangle>
+                </PartDraw>
             </Complication>
 
+            <!-- GOAL_PROGRESS: [mono icon] + text, formatted value/target when text is empty -->
+            <Complication type="GOAL_PROGRESS">
+                <Condition>
+                    <Expressions>
+                        <Expression name="gp_empty"><![CDATA[textLength([COMPLICATION.TEXT]) == 0]]></Expression>
+                        <Expression name="gp_long"><![CDATA[textLength([COMPLICATION.TEXT]) > 3]]></Expression>
+                    </Expressions>
+                    <Compare expression="gp_empty">
+                        <PartImage x="8" y="13" width="18" height="18" tintColor="#FFFFFFFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="30" y="6" width="66" height="32">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
+                                        <Template>%d/%d<Parameter expression="round([COMPLICATION.GOAL_PROGRESS_VALUE])" /><Parameter expression="round([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE])" /></Template>
+                                    </Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Compare expression="gp_long">
+                        <PartImage x="14" y="13" width="18" height="18" tintColor="#FFFFFFFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="36" y="6" width="60" height="32">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartImage x="26" y="13" width="18" height="18" tintColor="#FFFFFFFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="48" y="6" width="48" height="32">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+
+            <!-- MONOCHROMATIC_IMAGE: provider icon (e.g. Todoist Shortcut/CreateItem/Ramble) tinted clean white, dead-centered; 1 tap opens the app -->
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="36" y="10" width="24" height="24" tintColor="#FFFFFFFF">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <!-- SMALL_IMAGE: provider image rendered crisp and centered -->
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="36" y="10" width="24" height="24">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <!-- EMPTY: graceful live weather fallback [ic_weather] + temperature; plain dimmed placeholder when weather is unavailable -->
             <Complication type="EMPTY">
                 <Condition>
                     <Expressions>
@@ -383,8 +535,11 @@
                         <Expression name="weather_celsius">[WEATHER.IS_AVAILABLE]</Expression>
                     </Expressions>
                     <Compare expression="weather_fahrenheit">
-                        <PartText x="0" y="0" width="66" height="32">
-                            <Text align="CENTER" ellipsis="TRUE">
+                        <PartImage x="16" y="13" width="18" height="18">
+                            <Image resource="ic_weather" />
+                        </PartImage>
+                        <PartText x="38" y="6" width="58" height="32">
+                            <Text align="START" ellipsis="TRUE">
                                 <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
                                     <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
                                         <Template>%d&#x00B0;F<Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
@@ -394,8 +549,11 @@
                         </PartText>
                     </Compare>
                     <Compare expression="weather_celsius">
-                        <PartText x="0" y="0" width="66" height="32">
-                            <Text align="CENTER" ellipsis="TRUE">
+                        <PartImage x="16" y="13" width="18" height="18">
+                            <Image resource="ic_weather" />
+                        </PartImage>
+                        <PartText x="38" y="6" width="58" height="32">
+                            <Text align="START" ellipsis="TRUE">
                                 <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
                                     <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">
                                         <Template>%d&#x00B0;C<Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
@@ -405,7 +563,7 @@
                         </PartText>
                     </Compare>
                     <Default>
-                        <PartText x="0" y="0" width="66" height="32">
+                        <PartText x="0" y="6" width="96" height="32">
                             <Text align="CENTER">
                                 <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#CCFFFFFF">
                                     <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">--&#x00B0;C</Shadow>
