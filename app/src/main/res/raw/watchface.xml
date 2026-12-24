@@ -31,15 +31,15 @@
                         <Image resource="bg_acid" />
                     </PartImage>
 
-                    <!-- Top Date Line (y=57..81, below Wear OS 5 status-icon safe zone y=0..54; fixed coords in Active & AOD) -->
+                    <!-- Top Date Line (y=57..81, below Wear OS 5 status-icon safe zone y=0..54; fixed coords in Active & AOD, centerX=225) -->
                     <PartText x="45" y="57" width="360" height="24">
                         <Variant mode="AMBIENT" target="alpha" value="205" />
                         <Text align="CENTER">
-                            <Font family="ndot" size="16" color="#FFFF4F8B">&#x2022;</Font><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" letterSpacing="0.08" color="#F5FFFFFF"> <Upper><Template>%s, %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Upper></Font>
+                            <Font family="ndot" size="16" color="#FFFF4F8B"><Shadow color="#B8000000" offsetX="0" offsetY="1.5" radius="3">&#x2022;</Shadow></Font><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" letterSpacing="0.08" color="#F8FFFFFF"><Shadow color="#B8000000" offsetX="0" offsetY="1.5" radius="3"> <Upper><Template>%s, %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Upper></Shadow></Font>
                         </Text>
                     </PartText>
 
-                    <!-- Dot-Matrix Digital Clock (y=84..160; fixed coords in Active & AOD for seamless fade-in) -->
+                    <!-- Dot-Matrix Digital Clock (y=84..160; fixed coords in Active & AOD for seamless fade-in, centerX=225) -->
                     <Condition>
                         <Expressions>
                             <Expression name="acid_is_24h">[IS_24_HOUR_MODE]</Expression>
@@ -48,7 +48,7 @@
                             <PartText x="25" y="84" width="400" height="76">
                                 <Variant mode="AMBIENT" target="alpha" value="205" />
                                 <Text align="CENTER">
-                                    <Font family="ndot" size="72" color="#FFE7FF5B"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5"><Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template></Shadow></Font><Font family="ndot" size="72" color="#FFFF4F8B"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5">:</Shadow></Font><Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
+                                    <Font family="ndot" size="72" color="#FFE7FF5B"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template></Shadow></Font><Font family="ndot" size="72" color="#FFFF4F8B"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6">:</Shadow></Font><Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
                                 </Text>
                             </PartText>
                         </Compare>
@@ -56,56 +56,56 @@
                             <PartText x="25" y="84" width="400" height="76">
                                 <Variant mode="AMBIENT" target="alpha" value="205" />
                                 <Text align="CENTER">
-                                    <Font family="ndot" size="72" color="#FFE7FF5B"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5"><Template>%s<Parameter expression="[HOUR_1_12_Z]" /></Template></Shadow></Font><Font family="ndot" size="72" color="#FFFF4F8B"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5">:</Shadow></Font><Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
+                                    <Font family="ndot" size="72" color="#FFE7FF5B"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[HOUR_1_12_Z]" /></Template></Shadow></Font><Font family="ndot" size="72" color="#FFFF4F8B"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6">:</Shadow></Font><Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
                                 </Text>
                             </PartText>
                         </Default>
                     </Condition>
 
-                    <!-- Subtle centered hairline rule beneath clock (fades out in AOD) -->
+                    <!-- Subtle centered hairline rule beneath clock (x=177..273, centerX=225; fades out in AOD) -->
                     <PartDraw x="177" y="158" width="96" height="2">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Line startX="0" startY="1" endX="96" endY="1">
-                            <Stroke color="#4DFFFFFF" thickness="1.2" />
+                            <Stroke color="#66FFFFFF" thickness="1.2" />
                         </Line>
                     </PartDraw>
 
-                    <!-- Bottom Left Pill: Battery (Active mode) -->
-                    <Group name="acid_left_pill" x="87" y="334" width="132" height="44">
+                    <!-- Bottom Left Pill: Battery (Active mode; x=105..219, mirrored with right pill x=231..345 around centerX=225, gap=12) -->
+                    <Group name="acid_left_pill" x="105" y="336" width="114" height="38">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartDraw x="0" y="0" width="132" height="44">
-                            <RoundRectangle x="0" y="0" width="132" height="44" cornerRadiusX="22" cornerRadiusY="22">
-                                <Fill color="#D609090B" />
+                        <PartDraw x="0" y="0" width="114" height="38">
+                            <RoundRectangle x="0" y="0" width="114" height="38" cornerRadiusX="19" cornerRadiusY="19">
+                                <Fill color="#E009090B" />
                             </RoundRectangle>
                         </PartDraw>
-                        <PartDraw x="0" y="0" width="132" height="44">
-                            <RoundRectangle x="1" y="1" width="130" height="42" cornerRadiusX="21" cornerRadiusY="21">
-                                <Stroke color="#B8E7FF5B" thickness="1.5" />
+                        <PartDraw x="0" y="0" width="114" height="38">
+                            <RoundRectangle x="1" y="1" width="112" height="36" cornerRadiusX="18" cornerRadiusY="18">
+                                <Stroke color="#C8E7FF5B" thickness="1.5" />
                             </RoundRectangle>
                         </PartDraw>
-                        <PartImage x="24" y="11" width="22" height="22" tintColor="#FFE7FF5B">
+                        <PartImage x="26" y="9" width="20" height="20" tintColor="#FFE7FF5B">
                             <Image resource="ic_battery" />
                         </PartImage>
-                        <PartText x="52" y="9" width="68" height="26">
+                        <PartText x="52" y="6" width="48" height="26">
                             <Text align="START">
-                                <Font family="SYNC_TO_DEVICE" size="18" weight="SEMI_BOLD" color="#FFFFFFFF">
+                                <Font family="SYNC_TO_DEVICE" size="17" weight="SEMI_BOLD" color="#FFFFFFFF">
                                     <Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
                                 </Font>
                             </Text>
                         </PartText>
                     </Group>
 
-                    <!-- Bottom Right Pill Frame: Acid Cyan border (sits beneath ComplicationSlot 1) -->
-                    <Group name="acid_right_pill_frame" x="231" y="334" width="132" height="44">
+                    <!-- Bottom Right Pill Frame: Acid Cyan border (x=231..345, sits beneath ComplicationSlot 1) -->
+                    <Group name="acid_right_pill_frame" x="231" y="336" width="114" height="38">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartDraw x="0" y="0" width="132" height="44">
-                            <RoundRectangle x="0" y="0" width="132" height="44" cornerRadiusX="22" cornerRadiusY="22">
-                                <Fill color="#D609090B" />
+                        <PartDraw x="0" y="0" width="114" height="38">
+                            <RoundRectangle x="0" y="0" width="114" height="38" cornerRadiusX="19" cornerRadiusY="19">
+                                <Fill color="#E009090B" />
                             </RoundRectangle>
                         </PartDraw>
-                        <PartDraw x="0" y="0" width="132" height="44">
-                            <RoundRectangle x="1" y="1" width="130" height="42" cornerRadiusX="21" cornerRadiusY="21">
-                                <Stroke color="#B838BDF8" thickness="1.5" />
+                        <PartDraw x="0" y="0" width="114" height="38">
+                            <RoundRectangle x="1" y="1" width="112" height="36" cornerRadiusX="18" cornerRadiusY="18">
+                                <Stroke color="#C838BDF8" thickness="1.5" />
                             </RoundRectangle>
                         </PartDraw>
                     </Group>
@@ -115,21 +115,21 @@
             <!-- Preset 2: Nothing Mono -->
             <ListOption id="nothing_mono">
                 <Group name="nothing_mono_scene" x="0" y="0" width="450" height="450">
-                    <!-- Industrial monochrome portrait + scrims + halftone + dotted bezel ring -->
+                    <!-- Industrial monochrome portrait + light top/bottom fades + dotted bezel ring -->
                     <PartImage x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Image resource="bg_mono" />
                     </PartImage>
 
-                    <!-- Top Date Line (fixed coords in Active & AOD) -->
+                    <!-- Top Date Line (fixed coords in Active & AOD, centerX=225) -->
                     <PartText x="45" y="57" width="360" height="24">
                         <Variant mode="AMBIENT" target="alpha" value="205" />
                         <Text align="CENTER">
-                            <Font family="ndot" size="16" color="#FFD71921">&#x2022;</Font><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" letterSpacing="0.08" color="#F5FFFFFF"> <Upper><Template>%s, %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Upper></Font>
+                            <Font family="ndot" size="16" color="#FFD71921"><Shadow color="#B8000000" offsetX="0" offsetY="1.5" radius="3">&#x2022;</Shadow></Font><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" letterSpacing="0.08" color="#F8FFFFFF"><Shadow color="#B8000000" offsetX="0" offsetY="1.5" radius="3"> <Upper><Template>%s, %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Upper></Shadow></Font>
                         </Text>
                     </PartText>
 
-                    <!-- Dot-Matrix Digital Clock (White + Nothing Red colon; fixed coords in Active & AOD) -->
+                    <!-- Dot-Matrix Digital Clock (White + Nothing Red colon; fixed coords in Active & AOD, centerX=225) -->
                     <Condition>
                         <Expressions>
                             <Expression name="mono_is_24h">[IS_24_HOUR_MODE]</Expression>
@@ -138,7 +138,7 @@
                             <PartText x="25" y="84" width="400" height="76">
                                 <Variant mode="AMBIENT" target="alpha" value="205" />
                                 <Text align="CENTER">
-                                    <Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5"><Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template></Shadow></Font><Font family="ndot" size="72" color="#FFD71921"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5">:</Shadow></Font><Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
+                                    <Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template></Shadow></Font><Font family="ndot" size="72" color="#FFD71921"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6">:</Shadow></Font><Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
                                 </Text>
                             </PartText>
                         </Compare>
@@ -146,56 +146,56 @@
                             <PartText x="25" y="84" width="400" height="76">
                                 <Variant mode="AMBIENT" target="alpha" value="205" />
                                 <Text align="CENTER">
-                                    <Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5"><Template>%s<Parameter expression="[HOUR_1_12_Z]" /></Template></Shadow></Font><Font family="ndot" size="72" color="#FFD71921"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5">:</Shadow></Font><Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#BF000000" offsetX="0" offsetY="2" radius="5"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
+                                    <Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[HOUR_1_12_Z]" /></Template></Shadow></Font><Font family="ndot" size="72" color="#FFD71921"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6">:</Shadow></Font><Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
                                 </Text>
                             </PartText>
                         </Default>
                     </Condition>
 
-                    <!-- Subtle centered hairline rule beneath clock (fades out in AOD) -->
+                    <!-- Subtle centered hairline rule beneath clock (x=177..273, centerX=225; fades out in AOD) -->
                     <PartDraw x="177" y="158" width="96" height="2">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Line startX="0" startY="1" endX="96" endY="1">
-                            <Stroke color="#4DFFFFFF" thickness="1.2" />
+                            <Stroke color="#66FFFFFF" thickness="1.2" />
                         </Line>
                     </PartDraw>
 
-                    <!-- Bottom Left Pill: Battery (White border & icon) -->
-                    <Group name="mono_left_pill" x="87" y="334" width="132" height="44">
+                    <!-- Bottom Left Pill: Battery (White border & icon; x=105..219, mirrored around centerX=225) -->
+                    <Group name="mono_left_pill" x="105" y="336" width="114" height="38">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartDraw x="0" y="0" width="132" height="44">
-                            <RoundRectangle x="0" y="0" width="132" height="44" cornerRadiusX="22" cornerRadiusY="22">
-                                <Fill color="#D609090B" />
+                        <PartDraw x="0" y="0" width="114" height="38">
+                            <RoundRectangle x="0" y="0" width="114" height="38" cornerRadiusX="19" cornerRadiusY="19">
+                                <Fill color="#E009090B" />
                             </RoundRectangle>
                         </PartDraw>
-                        <PartDraw x="0" y="0" width="132" height="44">
-                            <RoundRectangle x="1" y="1" width="130" height="42" cornerRadiusX="21" cornerRadiusY="21">
-                                <Stroke color="#99FFFFFF" thickness="1.5" />
+                        <PartDraw x="0" y="0" width="114" height="38">
+                            <RoundRectangle x="1" y="1" width="112" height="36" cornerRadiusX="18" cornerRadiusY="18">
+                                <Stroke color="#B0FFFFFF" thickness="1.5" />
                             </RoundRectangle>
                         </PartDraw>
-                        <PartImage x="24" y="11" width="22" height="22" tintColor="#FFFFFFFF">
+                        <PartImage x="26" y="9" width="20" height="20" tintColor="#FFFFFFFF">
                             <Image resource="ic_battery" />
                         </PartImage>
-                        <PartText x="52" y="9" width="68" height="26">
+                        <PartText x="52" y="6" width="48" height="26">
                             <Text align="START">
-                                <Font family="SYNC_TO_DEVICE" size="18" weight="SEMI_BOLD" color="#FFFFFFFF">
+                                <Font family="SYNC_TO_DEVICE" size="17" weight="SEMI_BOLD" color="#FFFFFFFF">
                                     <Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
                                 </Font>
                             </Text>
                         </PartText>
                     </Group>
 
-                    <!-- Bottom Right Pill Frame: Nothing Red border (sits beneath ComplicationSlot 1) -->
-                    <Group name="mono_right_pill_frame" x="231" y="334" width="132" height="44">
+                    <!-- Bottom Right Pill Frame: Nothing Red border (x=231..345, sits beneath ComplicationSlot 1) -->
+                    <Group name="mono_right_pill_frame" x="231" y="336" width="114" height="38">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartDraw x="0" y="0" width="132" height="44">
-                            <RoundRectangle x="0" y="0" width="132" height="44" cornerRadiusX="22" cornerRadiusY="22">
-                                <Fill color="#D609090B" />
+                        <PartDraw x="0" y="0" width="114" height="38">
+                            <RoundRectangle x="0" y="0" width="114" height="38" cornerRadiusX="19" cornerRadiusY="19">
+                                <Fill color="#E009090B" />
                             </RoundRectangle>
                         </PartDraw>
-                        <PartDraw x="0" y="0" width="132" height="44">
-                            <RoundRectangle x="1" y="1" width="130" height="42" cornerRadiusX="21" cornerRadiusY="21">
-                                <Stroke color="#C4D71921" thickness="1.5" />
+                        <PartDraw x="0" y="0" width="114" height="38">
+                            <RoundRectangle x="1" y="1" width="112" height="36" cornerRadiusX="18" cornerRadiusY="18">
+                                <Stroke color="#D9D71921" thickness="1.5" />
                             </RoundRectangle>
                         </PartDraw>
                     </Group>
@@ -203,15 +203,15 @@
             </ListOption>
         </ListConfiguration>
 
-        <!-- Bottom Right Pill: Customizable Wear OS Complication Slot (with live WFF v2 Weather when Empty) -->
+        <!-- Bottom Right Pill: Customizable Wear OS Complication Slot (x=231..345, mirrored with left pill x=105..219) -->
         <ComplicationSlot
             slotId="1"
             name="right_pill_slot"
             displayName="complication_slot_right_name"
             x="231"
-            y="334"
-            width="132"
-            height="44"
+            y="336"
+            width="114"
+            height="38"
             supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY"
             isCustomizable="TRUE">
             <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -221,9 +221,9 @@
             <BoundingRoundBox
                 x="0"
                 y="0"
-                width="132"
-                height="44"
-                cornerRadius="22"
+                width="114"
+                height="38"
+                cornerRadius="19"
                 outlinePadding="2" />
 
             <Complication type="SHORT_TEXT">
@@ -232,10 +232,10 @@
                         <Expression name="short_has_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                     </Expressions>
                     <Compare expression="short_has_icon">
-                        <PartImage x="22" y="11" width="22" height="22" tintColor="#FFFFFFFF">
+                        <PartImage x="26" y="9" width="20" height="20" tintColor="#FFFFFFFF">
                             <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                         </PartImage>
-                        <PartText x="50" y="9" width="70" height="26">
+                        <PartText x="52" y="6" width="50" height="26">
                             <Text align="START" ellipsis="TRUE">
                                 <Font family="SYNC_TO_DEVICE" size="17" weight="SEMI_BOLD" color="#FFFFFFFF">
                                     <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -244,7 +244,7 @@
                         </PartText>
                     </Compare>
                     <Default>
-                        <PartText x="12" y="9" width="108" height="26">
+                        <PartText x="12" y="6" width="90" height="26">
                             <Text align="CENTER" ellipsis="TRUE">
                                 <Font family="SYNC_TO_DEVICE" size="17" weight="SEMI_BOLD" color="#FFFFFFFF">
                                     <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -261,10 +261,10 @@
                         <Expression name="ranged_has_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                     </Expressions>
                     <Compare expression="ranged_has_icon">
-                        <PartImage x="22" y="11" width="22" height="22" tintColor="#FFFFFFFF">
+                        <PartImage x="26" y="9" width="20" height="20" tintColor="#FFFFFFFF">
                             <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                         </PartImage>
-                        <PartText x="50" y="9" width="70" height="26">
+                        <PartText x="52" y="6" width="50" height="26">
                             <Text align="START" ellipsis="TRUE">
                                 <Font family="SYNC_TO_DEVICE" size="17" weight="SEMI_BOLD" color="#FFFFFFFF">
                                     <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -273,7 +273,7 @@
                         </PartText>
                     </Compare>
                     <Default>
-                        <PartText x="12" y="9" width="108" height="26">
+                        <PartText x="12" y="6" width="90" height="26">
                             <Text align="CENTER" ellipsis="TRUE">
                                 <Font family="SYNC_TO_DEVICE" size="17" weight="SEMI_BOLD" color="#FFFFFFFF">
                                     <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -285,15 +285,15 @@
             </Complication>
 
             <Complication type="EMPTY">
-                <Group name="empty_weather_fallback" x="0" y="0" width="132" height="44">
+                <Group name="empty_weather_fallback" x="0" y="0" width="114" height="38">
                     <ListConfiguration id="style_preset">
                         <ListOption id="acid_pop">
-                            <PartImage x="26" y="11" width="22" height="22" tintColor="#FF38BDF8">
+                            <PartImage x="30" y="9" width="20" height="20" tintColor="#FF38BDF8">
                                 <Image resource="ic_weather" />
                             </PartImage>
                         </ListOption>
                         <ListOption id="nothing_mono">
-                            <PartImage x="26" y="11" width="22" height="22" tintColor="#FFD71921">
+                            <PartImage x="30" y="9" width="20" height="20" tintColor="#FFD71921">
                                 <Image resource="ic_weather" />
                             </PartImage>
                         </ListOption>
@@ -303,18 +303,18 @@
                             <Expression name="weather_ready">[WEATHER.IS_AVAILABLE]</Expression>
                         </Expressions>
                         <Compare expression="weather_ready">
-                            <PartText x="54" y="9" width="66" height="26">
+                            <PartText x="56" y="6" width="46" height="26">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="SYNC_TO_DEVICE" size="18" weight="SEMI_BOLD" color="#FFFFFFFF">
+                                    <Font family="SYNC_TO_DEVICE" size="17" weight="SEMI_BOLD" color="#FFFFFFFF">
                                         <Template>%d&#x00B0;<Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
                         <Default>
-                            <PartText x="54" y="9" width="66" height="26">
+                            <PartText x="56" y="6" width="46" height="26">
                                 <Text align="START">
-                                    <Font family="SYNC_TO_DEVICE" size="18" weight="SEMI_BOLD" color="#CCFFFFFF">--&#x00B0;</Font>
+                                    <Font family="SYNC_TO_DEVICE" size="17" weight="SEMI_BOLD" color="#CCFFFFFF">--&#x00B0;</Font>
                                 </Text>
                             </PartText>
                         </Default>
@@ -323,8 +323,8 @@
             </Complication>
         </ComplicationSlot>
 
-        <!-- Bottom Micro-Stat Line (Active mode only; cleanly hides BPM if heart rate is 0) -->
-        <Group name="active_micro_stats" x="75" y="390" width="300" height="22">
+        <!-- Bottom Micro-Stat Line (Active mode only, centerX=225; cleanly hides BPM if heart rate is 0) -->
+        <Group name="active_micro_stats" x="75" y="386" width="300" height="22">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Condition>
                 <Expressions>
@@ -333,8 +333,10 @@
                 <Compare expression="has_heart_rate">
                     <PartText x="0" y="0" width="300" height="22">
                         <Text align="CENTER">
-                            <Font family="SYNC_TO_DEVICE" size="12.5" weight="MEDIUM" letterSpacing="0.06" color="#CCFFFFFF">
-                                <Template>%d STEPS &#x00B7; %d BPM<Parameter expression="[STEP_COUNT]" /><Parameter expression="round([HEART_RATE])" /></Template>
+                            <Font family="SYNC_TO_DEVICE" size="13" weight="MEDIUM" letterSpacing="0.06" color="#E8FFFFFF">
+                                <Shadow color="#B8000000" offsetX="0" offsetY="1" radius="3">
+                                    <Template>%d STEPS &#x00B7; %d BPM<Parameter expression="[STEP_COUNT]" /><Parameter expression="round([HEART_RATE])" /></Template>
+                                </Shadow>
                             </Font>
                         </Text>
                     </PartText>
@@ -342,8 +344,10 @@
                 <Default>
                     <PartText x="0" y="0" width="300" height="22">
                         <Text align="CENTER">
-                            <Font family="SYNC_TO_DEVICE" size="12.5" weight="MEDIUM" letterSpacing="0.06" color="#CCFFFFFF">
-                                <Template>%d STEPS<Parameter expression="[STEP_COUNT]" /></Template>
+                            <Font family="SYNC_TO_DEVICE" size="13" weight="MEDIUM" letterSpacing="0.06" color="#E8FFFFFF">
+                                <Shadow color="#B8000000" offsetX="0" offsetY="1" radius="3">
+                                    <Template>%d STEPS<Parameter expression="[STEP_COUNT]" /></Template>
+                                </Shadow>
                             </Font>
                         </Text>
                     </PartText>
