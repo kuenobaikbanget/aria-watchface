@@ -44,33 +44,16 @@
     </UserConfigurations>
 
     <Scene backgroundColor="#FF000000">
-        <!-- Style-dependent parallax background, holographic tilt shimmer, top header, accent slashes, and battery bar -->
+        <!-- Style-dependent static full-bleed background (zero gyro for max battery), top header, accent slashes, and gauges -->
         <ListConfiguration id="style_preset">
             <!-- Preset 1: Acid Pop (default) -->
             <ListOption id="acid_pop">
                 <Group name="acid_pop_scene" x="0" y="0" width="450" height="450">
-                    <!-- 3D Wrist-Tilt Parallax Background (480x480 oversized by 15px on all sides -> zero edge leak at +/-12px; fades to OLED black in AOD) -->
+                    <!-- Static Full-Bleed Portrait Background (zero gyro/accelerometer overhead; fades to OLED black in AOD) -->
                     <Group name="acid_bg_layer" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <PartImage x="-15" y="-15" width="480" height="480">
-                            <Gyro
-                                x="clamp(0 - [ACCELEROMETER_ANGLE_X] * 0.3, -12, 12)"
-                                y="clamp(0 - [ACCELEROMETER_ANGLE_Y] * 0.3, -12, 12)" />
                             <Image resource="bg_acid" />
-                        </PartImage>
-                    </Group>
-
-                    <!-- Holographic Foil Tilt Shimmer (delicate thin glint: near-invisible alpha 3 when flat, sweeping +/-130px & peaking at ~52 alpha on wrist tilt; 0% AOD overhead) -->
-                    <Group name="acid_holo_layer" x="0" y="0" width="450" height="450">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="-100" y="0" width="650" height="450" alpha="3">
-                            <Gyro
-                                x="clamp([ACCELEROMETER_ANGLE_X] * 3.2 + [ACCELEROMETER_ANGLE_Y] * 1.4, -130, 130)" />
-                            <Transform
-                                target="alpha"
-                                mode="TO"
-                                value="3 + clamp((abs([ACCELEROMETER_ANGLE_X]) + abs([ACCELEROMETER_ANGLE_Y])) * 1.2, 0, 49)" />
-                            <Image resource="holo_shimmer_acid" />
                         </PartImage>
                     </Group>
 
@@ -186,28 +169,11 @@
             <!-- Preset 2: Nothing Mono -->
             <ListOption id="nothing_mono">
                 <Group name="nothing_mono_scene" x="0" y="0" width="450" height="450">
-                    <!-- 3D Wrist-Tilt Parallax Monochrome Background (480x480 oversized by 15px on all sides) -->
+                    <!-- Static Full-Bleed Monochrome Background (zero gyro/accelerometer overhead) -->
                     <Group name="mono_bg_layer" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <PartImage x="-15" y="-15" width="480" height="480">
-                            <Gyro
-                                x="clamp(0 - [ACCELEROMETER_ANGLE_X] * 0.3, -12, 12)"
-                                y="clamp(0 - [ACCELEROMETER_ANGLE_Y] * 0.3, -12, 12)" />
                             <Image resource="bg_mono" />
-                        </PartImage>
-                    </Group>
-
-                    <!-- Glass Specular Tilt Shimmer (delicate thin silvery glint: near-invisible alpha 3 when flat, peaking at ~48 alpha on wrist tilt; 0% AOD overhead) -->
-                    <Group name="mono_holo_layer" x="0" y="0" width="450" height="450">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="-100" y="0" width="650" height="450" alpha="3">
-                            <Gyro
-                                x="clamp([ACCELEROMETER_ANGLE_X] * 3.2 + [ACCELEROMETER_ANGLE_Y] * 1.4, -130, 130)" />
-                            <Transform
-                                target="alpha"
-                                mode="TO"
-                                value="3 + clamp((abs([ACCELEROMETER_ANGLE_X]) + abs([ACCELEROMETER_ANGLE_Y])) * 1.1, 0, 45)" />
-                            <Image resource="holo_shimmer_mono" />
                         </PartImage>
                     </Group>
 
@@ -323,28 +289,11 @@
             <!-- Preset 3: Cyber Telemetry (Asymmetric HUD + Dual Bottom-Up Perimeter Arcs + Switchable HUD Chip) -->
             <ListOption id="cyber_telemetry">
                 <Group name="cyber_telemetry_scene" x="0" y="0" width="450" height="450">
-                    <!-- 3D Wrist-Tilt Parallax Midnight Neon Background (480x480 oversized by 15px on all sides; fades to OLED black in AOD) -->
+                    <!-- Static Full-Bleed Midnight Neon Background (zero gyro/accelerometer overhead; fades to OLED black in AOD) -->
                     <Group name="cyber_bg_layer" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <PartImage x="-15" y="-15" width="480" height="480">
-                            <Gyro
-                                x="clamp(0 - [ACCELEROMETER_ANGLE_X] * 0.3, -12, 12)"
-                                y="clamp(0 - [ACCELEROMETER_ANGLE_Y] * 0.3, -12, 12)" />
                             <Image resource="bg_cyber" />
-                        </PartImage>
-                    </Group>
-
-                    <!-- Cyan-Magenta Foil Tilt Shimmer (0% AOD overhead) -->
-                    <Group name="cyber_holo_layer" x="0" y="0" width="450" height="450">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="-100" y="0" width="650" height="450" alpha="3">
-                            <Gyro
-                                x="clamp([ACCELEROMETER_ANGLE_X] * 3.2 + [ACCELEROMETER_ANGLE_Y] * 1.4, -130, 130)" />
-                            <Transform
-                                target="alpha"
-                                mode="TO"
-                                value="3 + clamp((abs([ACCELEROMETER_ANGLE_X]) + abs([ACCELEROMETER_ANGLE_Y])) * 1.15, 0, 47)" />
-                            <Image resource="holo_shimmer_cyber" />
                         </PartImage>
                     </Group>
 
@@ -495,12 +444,19 @@
                         </Line>
                     </PartDraw>
 
-                    <!-- Proportional Switchable HUD Chip (x=80..176, width=96, height=26 -> exact rail match with 95px ndot digits; Active only) -->
+                    <!-- Proportional Switchable HUD Chip via [CONFIGURATION.hud_chip] Condition (flat schema: zero nested ListConfiguration; Active only) -->
                     <Group name="cyber_hud_chip_layer" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <ListConfiguration id="hud_chip">
+                        <Condition>
+                            <Expressions>
+                                <Expression name="chip_is_seconds"><![CDATA[[CONFIGURATION.hud_chip] == "seconds"]]></Expression>
+                                <Expression name="chip_is_weather"><![CDATA[[CONFIGURATION.hud_chip] == "weather"]]></Expression>
+                                <Expression name="chip_is_hr"><![CDATA[[CONFIGURATION.hud_chip] == "heart_rate"]]></Expression>
+                                <Expression name="chip_is_ampm"><![CDATA[[CONFIGURATION.hud_chip] == "ampm"]]></Expression>
+                            </Expressions>
+
                             <!-- Chip Option 1: Seconds (default) -->
-                            <ListOption id="seconds">
+                            <Compare expression="chip_is_seconds">
                                 <Group name="hud_chip_sec_group" x="0" y="0" width="450" height="450">
                                     <PartDraw x="68" y="272" width="16" height="16">
                                         <Line startX="1" startY="1" endX="1" endY="15">
@@ -533,10 +489,10 @@
                                         </Text>
                                     </PartText>
                                 </Group>
-                            </ListOption>
+                            </Compare>
 
                             <!-- Chip Option 2: Live Wear OS 5 Weather -->
-                            <ListOption id="weather">
+                            <Compare expression="chip_is_weather">
                                 <Group name="hud_chip_weather_group" x="0" y="0" width="450" height="450">
                                     <PartDraw x="68" y="272" width="16" height="16">
                                         <Line startX="1" startY="1" endX="1" endY="15">
@@ -554,15 +510,15 @@
                                             <Stroke color="#E600F0FF" thickness="1.5" />
                                         </RoundRectangle>
                                     </PartDraw>
-                                    <!-- Dynamic Weather Condition Icon Handler ([WEATHER.CONDITION] + [WEATHER.IS_DAY]; Indonesia-focused 7-icon HUD set) -->
+                                    <!-- Dynamic Weather Condition Icon Handler ([WEATHER.CONDITION] + [WEATHER.IS_DAY]; ordered branches avoid boolean negation) -->
                                     <Condition>
                                         <Expressions>
                                             <Expression name="cw_storm"><![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] == 9]]></Expression>
                                             <Expression name="cw_rain"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 10)]]></Expression>
                                             <Expression name="cw_clear_day"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && [WEATHER.IS_DAY]]]></Expression>
-                                            <Expression name="cw_clear_night"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && ![WEATHER.IS_DAY]]]></Expression>
+                                            <Expression name="cw_clear_night"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8)]]></Expression>
                                             <Expression name="cw_partly_day"><![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] == 14 && [WEATHER.IS_DAY]]]></Expression>
-                                            <Expression name="cw_partly_night"><![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] == 14 && ![WEATHER.IS_DAY]]]></Expression>
+                                            <Expression name="cw_partly_night"><![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] == 14]]></Expression>
                                             <Expression name="cw_cloudy">[WEATHER.IS_AVAILABLE]</Expression>
                                         </Expressions>
                                         <Compare expression="cw_storm">
@@ -638,10 +594,10 @@
                                         </Default>
                                     </Condition>
                                 </Group>
-                            </ListOption>
+                            </Compare>
 
                             <!-- Chip Option 3: Live Heart Rate -->
-                            <ListOption id="heart_rate">
+                            <Compare expression="chip_is_hr">
                                 <Group name="hud_chip_hr_group" x="0" y="0" width="450" height="450">
                                     <PartDraw x="68" y="272" width="16" height="16">
                                         <Line startX="1" startY="1" endX="1" endY="15">
@@ -684,10 +640,10 @@
                                         </Default>
                                     </Condition>
                                 </Group>
-                            </ListOption>
+                            </Compare>
 
                             <!-- Chip Option 4: AM / PM -->
-                            <ListOption id="ampm">
+                            <Compare expression="chip_is_ampm">
                                 <Group name="hud_chip_ampm_group" x="0" y="0" width="450" height="450">
                                     <PartDraw x="68" y="272" width="16" height="16">
                                         <Line startX="1" startY="1" endX="1" endY="15">
@@ -713,10 +669,10 @@
                                         </Text>
                                     </PartText>
                                 </Group>
-                            </ListOption>
+                            </Compare>
 
                             <!-- Chip Option 5: Hidden (bracket pulls up tightly beneath Minutes) -->
-                            <ListOption id="off">
+                            <Default>
                                 <Group name="hud_chip_off_group" x="0" y="0" width="450" height="450">
                                     <PartDraw x="68" y="234" width="16" height="16">
                                         <Line startX="1" startY="1" endX="1" endY="15">
@@ -727,8 +683,8 @@
                                         </Line>
                                     </PartDraw>
                                 </Group>
-                            </ListOption>
-                        </ListConfiguration>
+                            </Default>
+                        </Condition>
                     </Group>
 
                     <!-- Cyber Telemetry Bottom Hairline, Cyan/Magenta Icons & Double-Slashes (Active only; no bottom battery bar or footer tag) -->
