@@ -16,6 +16,30 @@
                 id="nothing_mono"
                 displayName="style_nothing_mono"
                 icon="ic_style_mono" />
+            <ListOption
+                id="cyber_telemetry"
+                displayName="style_cyber_telemetry"
+                icon="ic_style_cyber" />
+        </ListConfiguration>
+        <ListConfiguration
+            id="hud_chip"
+            displayName="hud_chip_name"
+            defaultValue="seconds">
+            <ListOption
+                id="seconds"
+                displayName="hud_chip_seconds" />
+            <ListOption
+                id="weather"
+                displayName="hud_chip_weather" />
+            <ListOption
+                id="heart_rate"
+                displayName="hud_chip_heart_rate" />
+            <ListOption
+                id="ampm"
+                displayName="hud_chip_ampm" />
+            <ListOption
+                id="off"
+                displayName="hud_chip_off" />
         </ListConfiguration>
     </UserConfigurations>
 
@@ -114,9 +138,15 @@
                         </Line>
                     </PartDraw>
 
-                    <!-- Pure Typographic Bottom Accent Slashes & Razor-Thin Battery Progress Bar (Active only; zero boxes/chips) -->
+                    <!-- Pure Typographic Bottom Accent Slashes, White Side Icons & Razor-Thin Battery Progress Bar (Active only; zero boxes/chips) -->
                     <Group name="acid_bottom_accents" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartImage x="80" y="351" width="18" height="18">
+                            <Image resource="ic_battery_sm" />
+                        </PartImage>
+                        <PartImage x="301" y="351" width="18" height="18">
+                            <Image resource="ic_steps" />
+                        </PartImage>
                         <!-- Left Slash / (centerX=163, mirrored with Right Slash at centerX=287 around 225; clear of the 96px center slot tap bbox x=177..273) -->
                         <PartText x="155" y="344" width="16" height="32">
                             <Text align="CENTER">
@@ -245,9 +275,15 @@
                         </Line>
                     </PartDraw>
 
-                    <!-- Pure Typographic Bottom Accent Slashes (Nothing Red) & Crisp White Battery Progress Bar -->
+                    <!-- Pure Typographic Bottom Accent Slashes (Nothing Red), White Side Icons & Crisp White Battery Progress Bar -->
                     <Group name="mono_bottom_accents" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartImage x="80" y="351" width="18" height="18">
+                            <Image resource="ic_battery_sm" />
+                        </PartImage>
+                        <PartImage x="301" y="351" width="18" height="18">
+                            <Image resource="ic_steps" />
+                        </PartImage>
                         <!-- Left Slash / (centerX=163) -->
                         <PartText x="155" y="344" width="16" height="32">
                             <Text align="CENTER">
@@ -283,15 +319,459 @@
                     </Group>
                 </Group>
             </ListOption>
+
+            <!-- Preset 3: Cyber Telemetry (Asymmetric HUD + Dual Bottom-Up Perimeter Arcs + Switchable HUD Chip) -->
+            <ListOption id="cyber_telemetry">
+                <Group name="cyber_telemetry_scene" x="0" y="0" width="450" height="450">
+                    <!-- 3D Wrist-Tilt Parallax Midnight Neon Background (480x480 oversized by 15px on all sides; fades to OLED black in AOD) -->
+                    <Group name="cyber_bg_layer" x="0" y="0" width="450" height="450">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartImage x="-15" y="-15" width="480" height="480">
+                            <Gyro
+                                x="clamp(0 - [ACCELEROMETER_ANGLE_X] * 0.3, -12, 12)"
+                                y="clamp(0 - [ACCELEROMETER_ANGLE_Y] * 0.3, -12, 12)" />
+                            <Image resource="bg_cyber" />
+                        </PartImage>
+                    </Group>
+
+                    <!-- Cyan-Magenta Foil Tilt Shimmer (0% AOD overhead) -->
+                    <Group name="cyber_holo_layer" x="0" y="0" width="450" height="450">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartImage x="-100" y="0" width="650" height="450" alpha="3">
+                            <Gyro
+                                x="clamp([ACCELEROMETER_ANGLE_X] * 3.2 + [ACCELEROMETER_ANGLE_Y] * 1.4, -130, 130)" />
+                            <Transform
+                                target="alpha"
+                                mode="TO"
+                                value="3 + clamp((abs([ACCELEROMETER_ANGLE_X]) + abs([ACCELEROMETER_ANGLE_Y])) * 1.15, 0, 47)" />
+                            <Image resource="holo_shimmer_cyber" />
+                        </PartImage>
+                    </Group>
+
+                    <!-- Clean Perimeter Arc Tracks (Active only; no analog ticks) -->
+                    <Group name="cyber_arc_tracks" x="0" y="0" width="450" height="450">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <!-- Left Track: Battery (220° bottom-left -> 320° top-left) -->
+                        <PartDraw x="12" y="12" width="426" height="426">
+                            <Arc centerX="213" centerY="213" width="420" height="420" startAngle="220" endAngle="320" direction="CLOCKWISE">
+                                <Stroke color="#2EFFFFFF" thickness="6" cap="ROUND" />
+                            </Arc>
+                        </PartDraw>
+                        <!-- Right Track: Steps Goal (40° top-right -> 140° bottom-right) -->
+                        <PartDraw x="12" y="12" width="426" height="426">
+                            <Arc centerX="213" centerY="213" width="420" height="420" startAngle="40" endAngle="140" direction="CLOCKWISE">
+                                <Stroke color="#2EFFFFFF" thickness="6" cap="ROUND" />
+                            </Arc>
+                        </PartDraw>
+                    </Group>
+
+                    <!-- Dual Live Bottom-Up Perimeter Arcs (Dim cleanly in AOD on pure OLED black) -->
+                    <!-- Left Cyan Arc: Battery % rising from 220° upward to 320° -->
+                    <PartDraw x="12" y="12" width="426" height="426">
+                        <Variant mode="AMBIENT" target="alpha" value="85" />
+                        <Arc centerX="213" centerY="213" width="420" height="420" startAngle="220" endAngle="220" direction="CLOCKWISE">
+                            <Transform
+                                target="endAngle"
+                                mode="TO"
+                                value="220 + clamp([BATTERY_PERCENT], 0, 100)" />
+                            <Stroke color="#FF00F0FF" thickness="6" cap="ROUND" />
+                        </Arc>
+                    </PartDraw>
+                    <!-- Right Magenta Arc: Step Goal % rising from 140° upward to 40° -->
+                    <PartDraw x="12" y="12" width="426" height="426">
+                        <Variant mode="AMBIENT" target="alpha" value="85" />
+                        <Arc centerX="213" centerY="213" width="420" height="420" startAngle="140" endAngle="140" direction="CLOCKWISE">
+                            <Transform
+                                target="startAngle"
+                                mode="TO"
+                                value="140 - clamp([STEP_PERCENT], 0, 100)" />
+                            <Stroke color="#FFFF2A85" thickness="6" cap="ROUND" />
+                        </Arc>
+                    </PartDraw>
+
+                    <!-- Cyber HUD Top Date Capsule (Active only; dark-glass pill + flanking cyan ticks, below Wear OS 5 status-icon safe zone y=0..54) -->
+                    <Group name="cyber_date_frame" x="0" y="0" width="450" height="450">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <!-- Flanking symmetric cyan HUD ticks (x=125..139 & x=311..325 around centerX=225) -->
+                        <PartDraw x="125" y="67" width="14" height="2">
+                            <Line startX="0" startY="1" endX="14" endY="1">
+                                <Stroke color="#8800F0FF" thickness="1.4" />
+                            </Line>
+                        </PartDraw>
+                        <PartDraw x="311" y="67" width="14" height="2">
+                            <Line startX="0" startY="1" endX="14" endY="1">
+                                <Stroke color="#8800F0FF" thickness="1.4" />
+                            </Line>
+                        </PartDraw>
+                        <!-- Translucent dark-glass HUD capsule matching lower HUD chip material (x=147..303, y=56..80) -->
+                        <PartDraw x="147" y="56" width="156" height="24">
+                            <RoundRectangle x="0" y="0" width="156" height="24" cornerRadiusX="5" cornerRadiusY="5">
+                                <Fill color="#A80A0C1A" />
+                            </RoundRectangle>
+                            <RoundRectangle x="0.6" y="0.6" width="154.8" height="22.8" cornerRadiusX="5" cornerRadiusY="5">
+                                <Stroke color="#9900F0FF" thickness="1.2" />
+                            </RoundRectangle>
+                        </PartDraw>
+                    </Group>
+
+                    <!-- Two-Tone Monospace HUD Date Readout: Cyan Day // Ice-White Date (fixed coords in Active & AOD) -->
+                    <PartText x="147" y="56" width="156" height="24">
+                        <Variant mode="AMBIENT" target="alpha" value="185" />
+                        <Text align="CENTER">
+                            <Font family="MONOSPACE" size="13" weight="BOLD" letterSpacing="0.06" color="#FF00F0FF"><Upper><Template>%s<Parameter expression="[DAY_OF_WEEK_S]" /></Template></Upper></Font><Font family="MONOSPACE" size="13" weight="BOLD" color="#FFFF2A85"> // </Font><Font family="MONOSPACE" size="13" weight="BOLD" letterSpacing="0.06" color="#FFF2FAFF"><Upper><Template>%s %s<Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Upper></Font>
+                        </Text>
+                    </PartText>
+
+                    <!-- Top-Left Cyan HUD Corner Bracket (frames stacked clock & proportional chip symmetrically) -->
+                    <PartDraw x="68" y="100" width="16" height="16">
+                        <Variant mode="AMBIENT" target="alpha" value="95" />
+                        <Line startX="1" startY="15" endX="1" endY="1">
+                            <Stroke color="#DC00F0FF" thickness="2" />
+                        </Line>
+                        <Line startX="1" startY="1" endX="15" endY="1">
+                            <Stroke color="#DC00F0FF" thickness="2" />
+                        </Line>
+                    </PartDraw>
+
+                    <!-- Stacked Dot-Matrix Clock Hours (x=76..180, centerX=128, exact 95px digit rail; height=78 clears ndot 74 line height 75px -> visual dots y=110.5..163.5; Cyan #00F0FF) -->
+                    <Condition>
+                        <Expressions>
+                            <Expression name="cyber_is_24h">[IS_24_HOUR_MODE]</Expression>
+                        </Expressions>
+                        <Compare expression="cyber_is_24h">
+                            <PartText x="76" y="102" width="104" height="78">
+                                <Variant mode="AMBIENT" target="alpha" value="195" />
+                                <Text align="CENTER">
+                                    <Font family="ndot" size="74" color="#FF00F0FF">
+                                        <Shadow color="#A800B4FF" offsetX="0" offsetY="0" radius="7">
+                                            <Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template>
+                                        </Shadow>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartText x="76" y="102" width="104" height="78">
+                                <Variant mode="AMBIENT" target="alpha" value="195" />
+                                <Text align="CENTER">
+                                    <Font family="ndot" size="74" color="#FF00F0FF">
+                                        <Shadow color="#A800B4FF" offsetX="0" offsetY="0" radius="7">
+                                            <Template>%s<Parameter expression="[HOUR_1_12_Z]" /></Template>
+                                        </Shadow>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+
+                    <!-- Subtle Cyan Horizontal Micro-Divider between Hours & Minutes (Active only; aligned to 95px digit rail) -->
+                    <PartDraw x="82" y="174" width="92" height="2">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <Line startX="0" startY="1" endX="92" endY="1">
+                            <Stroke color="#4800F0FF" thickness="1.2" />
+                        </Line>
+                    </PartDraw>
+
+                    <!-- Stacked Dot-Matrix Clock Minutes (x=76..180, centerX=128; height=78 -> visual dots y=185.5..238.5; Pure White) -->
+                    <PartText x="76" y="177" width="104" height="78">
+                        <Variant mode="AMBIENT" target="alpha" value="195" />
+                        <Text align="CENTER">
+                            <Font family="ndot" size="74" color="#FFFFFFFF">
+                                <Shadow color="#DC000000" offsetX="0" offsetY="2" radius="6">
+                                    <Template>%s<Parameter expression="[MINUTE_Z]" /></Template>
+                                </Shadow>
+                            </Font>
+                        </Text>
+                    </PartText>
+
+                    <!-- AOD Bottom-Left Magenta HUD Bracket (hugs Minutes neatly when chip is hidden in Ambient) -->
+                    <PartDraw x="68" y="234" width="16" height="16" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="95" />
+                        <Line startX="1" startY="1" endX="1" endY="15">
+                            <Stroke color="#DCFF2A85" thickness="2" />
+                        </Line>
+                        <Line startX="1" startY="15" endX="15" endY="15">
+                            <Stroke color="#DCFF2A85" thickness="2" />
+                        </Line>
+                    </PartDraw>
+
+                    <!-- Proportional Switchable HUD Chip (x=80..176, width=96, height=26 -> exact rail match with 95px ndot digits; Active only) -->
+                    <Group name="cyber_hud_chip_layer" x="0" y="0" width="450" height="450">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <ListConfiguration id="hud_chip">
+                            <!-- Chip Option 1: Seconds (default) -->
+                            <ListOption id="seconds">
+                                <Group name="hud_chip_sec_group" x="0" y="0" width="450" height="450">
+                                    <PartDraw x="68" y="272" width="16" height="16">
+                                        <Line startX="1" startY="1" endX="1" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                        <Line startX="1" startY="15" endX="15" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                    </PartDraw>
+                                    <PartDraw x="80" y="252" width="96" height="26">
+                                        <RoundRectangle x="0" y="0" width="96" height="26" cornerRadiusX="6" cornerRadiusY="6">
+                                            <Fill color="#BA0A0C1A" />
+                                        </RoundRectangle>
+                                        <RoundRectangle x="0.75" y="0.75" width="94.5" height="24.5" cornerRadiusX="6" cornerRadiusY="6">
+                                            <Stroke color="#E6FF2A85" thickness="1.5" />
+                                        </RoundRectangle>
+                                    </PartDraw>
+                                    <!-- Subtle 1Hz pulsing magenta live dot -->
+                                    <PartDraw x="100" y="262" width="6" height="6">
+                                        <Transform target="alpha" mode="TO" value="([SECOND] % 2 == 0) ? 255 : 115" />
+                                        <Ellipse x="0" y="0" width="6" height="6">
+                                            <Fill color="#FFFF2A85" />
+                                        </Ellipse>
+                                    </PartDraw>
+                                    <PartText x="110" y="252" width="54" height="26">
+                                        <Text align="CENTER">
+                                            <Font family="MONOSPACE" size="14" weight="BOLD" letterSpacing="0.06" color="#FFFFA5CD">
+                                                <Template>%ss<Parameter expression="[SECOND_Z]" /></Template>
+                                            </Font>
+                                        </Text>
+                                    </PartText>
+                                </Group>
+                            </ListOption>
+
+                            <!-- Chip Option 2: Live Wear OS 5 Weather -->
+                            <ListOption id="weather">
+                                <Group name="hud_chip_weather_group" x="0" y="0" width="450" height="450">
+                                    <PartDraw x="68" y="272" width="16" height="16">
+                                        <Line startX="1" startY="1" endX="1" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                        <Line startX="1" startY="15" endX="15" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                    </PartDraw>
+                                    <PartDraw x="80" y="252" width="96" height="26">
+                                        <RoundRectangle x="0" y="0" width="96" height="26" cornerRadiusX="6" cornerRadiusY="6">
+                                            <Fill color="#BA0A0C1A" />
+                                        </RoundRectangle>
+                                        <RoundRectangle x="0.75" y="0.75" width="94.5" height="24.5" cornerRadiusX="6" cornerRadiusY="6">
+                                            <Stroke color="#E600F0FF" thickness="1.5" />
+                                        </RoundRectangle>
+                                    </PartDraw>
+                                    <!-- Dynamic Weather Condition Icon Handler ([WEATHER.CONDITION] + [WEATHER.IS_DAY]; Indonesia-focused 7-icon HUD set) -->
+                                    <Condition>
+                                        <Expressions>
+                                            <Expression name="cw_storm"><![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] == 9]]></Expression>
+                                            <Expression name="cw_rain"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 10)]]></Expression>
+                                            <Expression name="cw_clear_day"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && [WEATHER.IS_DAY]]]></Expression>
+                                            <Expression name="cw_clear_night"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && ![WEATHER.IS_DAY]]]></Expression>
+                                            <Expression name="cw_partly_day"><![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] == 14 && [WEATHER.IS_DAY]]]></Expression>
+                                            <Expression name="cw_partly_night"><![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] == 14 && ![WEATHER.IS_DAY]]]></Expression>
+                                            <Expression name="cw_cloudy">[WEATHER.IS_AVAILABLE]</Expression>
+                                        </Expressions>
+                                        <Compare expression="cw_storm">
+                                            <PartImage x="89" y="256" width="18" height="18">
+                                                <Image resource="ic_w_storm_cyber" />
+                                            </PartImage>
+                                        </Compare>
+                                        <Compare expression="cw_rain">
+                                            <PartImage x="89" y="256" width="18" height="18">
+                                                <Image resource="ic_w_rain_cyber" />
+                                            </PartImage>
+                                        </Compare>
+                                        <Compare expression="cw_clear_day">
+                                            <PartImage x="89" y="256" width="18" height="18">
+                                                <Image resource="ic_w_sun_cyber" />
+                                            </PartImage>
+                                        </Compare>
+                                        <Compare expression="cw_clear_night">
+                                            <PartImage x="89" y="256" width="18" height="18">
+                                                <Image resource="ic_w_moon_cyber" />
+                                            </PartImage>
+                                        </Compare>
+                                        <Compare expression="cw_partly_day">
+                                            <PartImage x="89" y="256" width="18" height="18">
+                                                <Image resource="ic_weather_cyber" />
+                                            </PartImage>
+                                        </Compare>
+                                        <Compare expression="cw_partly_night">
+                                            <PartImage x="89" y="256" width="18" height="18">
+                                                <Image resource="ic_w_partly_night_cyber" />
+                                            </PartImage>
+                                        </Compare>
+                                        <Compare expression="cw_cloudy">
+                                            <PartImage x="89" y="256" width="18" height="18">
+                                                <Image resource="ic_w_cloud_cyber" />
+                                            </PartImage>
+                                        </Compare>
+                                        <Default>
+                                            <PartImage x="89" y="256" width="18" height="18" alpha="165">
+                                                <Image resource="ic_w_cloud_cyber" />
+                                            </PartImage>
+                                        </Default>
+                                    </Condition>
+                                    <Condition>
+                                        <Expressions>
+                                            <Expression name="cyber_w_f"><![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.TEMPERATURE_UNIT] == 2]]></Expression>
+                                            <Expression name="cyber_w_c">[WEATHER.IS_AVAILABLE]</Expression>
+                                        </Expressions>
+                                        <Compare expression="cyber_w_f">
+                                            <PartText x="110" y="252" width="60" height="26">
+                                                <Text align="CENTER" ellipsis="TRUE">
+                                                    <Font family="MONOSPACE" size="14" weight="BOLD" color="#FFEBF8FF">
+                                                        <Template>%d&#x00B0;F<Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
+                                                    </Font>
+                                                </Text>
+                                            </PartText>
+                                        </Compare>
+                                        <Compare expression="cyber_w_c">
+                                            <PartText x="110" y="252" width="60" height="26">
+                                                <Text align="CENTER" ellipsis="TRUE">
+                                                    <Font family="MONOSPACE" size="14" weight="BOLD" color="#FFEBF8FF">
+                                                        <Template>%d&#x00B0;C<Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
+                                                    </Font>
+                                                </Text>
+                                            </PartText>
+                                        </Compare>
+                                        <Default>
+                                            <PartText x="110" y="252" width="60" height="26">
+                                                <Text align="CENTER">
+                                                    <Font family="MONOSPACE" size="14" weight="BOLD" color="#B8EBF8FF">--&#x00B0;C</Font>
+                                                </Text>
+                                            </PartText>
+                                        </Default>
+                                    </Condition>
+                                </Group>
+                            </ListOption>
+
+                            <!-- Chip Option 3: Live Heart Rate -->
+                            <ListOption id="heart_rate">
+                                <Group name="hud_chip_hr_group" x="0" y="0" width="450" height="450">
+                                    <PartDraw x="68" y="272" width="16" height="16">
+                                        <Line startX="1" startY="1" endX="1" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                        <Line startX="1" startY="15" endX="15" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                    </PartDraw>
+                                    <PartDraw x="80" y="252" width="96" height="26">
+                                        <RoundRectangle x="0" y="0" width="96" height="26" cornerRadiusX="6" cornerRadiusY="6">
+                                            <Fill color="#BA0A0C1A" />
+                                        </RoundRectangle>
+                                        <RoundRectangle x="0.75" y="0.75" width="94.5" height="24.5" cornerRadiusX="6" cornerRadiusY="6">
+                                            <Stroke color="#E6FF2A85" thickness="1.5" />
+                                        </RoundRectangle>
+                                    </PartDraw>
+                                    <PartImage x="88" y="257" width="16" height="16">
+                                        <Image resource="ic_heart_cyber" />
+                                    </PartImage>
+                                    <Condition>
+                                        <Expressions>
+                                            <Expression name="cyber_hr_valid"><![CDATA[[HEART_RATE] > 0]]></Expression>
+                                        </Expressions>
+                                        <Compare expression="cyber_hr_valid">
+                                            <PartText x="106" y="252" width="66" height="26">
+                                                <Text align="CENTER" ellipsis="TRUE">
+                                                    <Font family="MONOSPACE" size="12" weight="BOLD" color="#FFFFE1EE">
+                                                        <Template>%d BPM<Parameter expression="[HEART_RATE]" /></Template>
+                                                    </Font>
+                                                </Text>
+                                            </PartText>
+                                        </Compare>
+                                        <Default>
+                                            <PartText x="106" y="252" width="66" height="26">
+                                                <Text align="CENTER">
+                                                    <Font family="MONOSPACE" size="12" weight="BOLD" color="#B8FFE1EE">-- BPM</Font>
+                                                </Text>
+                                            </PartText>
+                                        </Default>
+                                    </Condition>
+                                </Group>
+                            </ListOption>
+
+                            <!-- Chip Option 4: AM / PM -->
+                            <ListOption id="ampm">
+                                <Group name="hud_chip_ampm_group" x="0" y="0" width="450" height="450">
+                                    <PartDraw x="68" y="272" width="16" height="16">
+                                        <Line startX="1" startY="1" endX="1" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                        <Line startX="1" startY="15" endX="15" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                    </PartDraw>
+                                    <PartDraw x="80" y="252" width="96" height="26">
+                                        <RoundRectangle x="0" y="0" width="96" height="26" cornerRadiusX="6" cornerRadiusY="6">
+                                            <Fill color="#BA0A0C1A" />
+                                        </RoundRectangle>
+                                        <RoundRectangle x="0.75" y="0.75" width="94.5" height="24.5" cornerRadiusX="6" cornerRadiusY="6">
+                                            <Stroke color="#E600F0FF" thickness="1.5" />
+                                        </RoundRectangle>
+                                    </PartDraw>
+                                    <PartText x="86" y="252" width="84" height="26">
+                                        <Text align="CENTER">
+                                            <Font family="MONOSPACE" size="14" weight="BOLD" letterSpacing="0.12" color="#FF00F0FF">
+                                                <Upper><Template>%s<Parameter expression="[AMPM_STRING]" /></Template></Upper>
+                                            </Font>
+                                        </Text>
+                                    </PartText>
+                                </Group>
+                            </ListOption>
+
+                            <!-- Chip Option 5: Hidden (bracket pulls up tightly beneath Minutes) -->
+                            <ListOption id="off">
+                                <Group name="hud_chip_off_group" x="0" y="0" width="450" height="450">
+                                    <PartDraw x="68" y="234" width="16" height="16">
+                                        <Line startX="1" startY="1" endX="1" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                        <Line startX="1" startY="15" endX="15" endY="15">
+                                            <Stroke color="#DCFF2A85" thickness="2" />
+                                        </Line>
+                                    </PartDraw>
+                                </Group>
+                            </ListOption>
+                        </ListConfiguration>
+                    </Group>
+
+                    <!-- Cyber Telemetry Bottom Hairline, Cyan/Magenta Icons & Double-Slashes (Active only; no bottom battery bar or footer tag) -->
+                    <Group name="cyber_bottom_accents" x="0" y="0" width="450" height="450">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="108" y="334" width="234" height="2">
+                            <Line startX="0" startY="1" endX="234" endY="1">
+                                <Stroke color="#5800F0FF" thickness="1.2" />
+                            </Line>
+                        </PartDraw>
+                        <!-- Cyan Battery Icon (matches Left Cyan Battery Arc) -->
+                        <PartImage x="80" y="351" width="18" height="18">
+                            <Image resource="ic_battery_cyber" />
+                        </PartImage>
+                        <!-- Left Double-Slash // (Cyan, centerX=163) -->
+                        <PartText x="151" y="344" width="24" height="32">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="17" weight="BOLD" color="#FF00F0FF">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">//</Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <!-- Right Double-Slash // (Magenta, centerX=287) -->
+                        <PartText x="275" y="344" width="24" height="32">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="17" weight="BOLD" color="#FFFF2A85">
+                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">//</Shadow>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <!-- Magenta Steps Icon (matches Right Magenta Steps Arc) -->
+                        <PartImage x="301" y="351" width="18" height="18">
+                            <Image resource="ic_steps_cyber" />
+                        </PartImage>
+                    </Group>
+                </Group>
+            </ListOption>
         </ListConfiguration>
 
-        <!-- Pure Typographic Bottom Row: Battery & Steps with tiny geometric icons (Active only; zero boxes/chips) -->
+        <!-- Pure Typographic Bottom Row: Battery & Steps readouts (Active only; style-matched side icons rendered per preset) -->
         <Group name="active_bottom_typo_sides" x="0" y="0" width="450" height="450">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <!-- Left Column: Battery icon (x=80..98) + percentage (x=102..150, fits 100%) before left slash at centerX=163 -->
-            <PartImage x="80" y="351" width="18" height="18">
-                <Image resource="ic_battery_sm" />
-            </PartImage>
+            <!-- Left Column: Battery percentage (x=102..150, fits 100%) before left slash at centerX=163 -->
             <PartText x="102" y="344" width="48" height="32">
                 <Text align="START" ellipsis="TRUE">
                     <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFFFFFFF">
@@ -302,10 +782,7 @@
                 </Text>
             </PartText>
 
-            <!-- Right Column: Steps icon (x=301..319) + compact count (x=323..375, fits 15.2K) after right slash at centerX=287; 6.4K / 12.4K >= 1000 -->
-            <PartImage x="301" y="351" width="18" height="18">
-                <Image resource="ic_steps" />
-            </PartImage>
+            <!-- Right Column: Compact step count (x=323..375, fits 15.2K) after right slash at centerX=287; 6.4K / 12.4K >= 1000 -->
             <Condition>
                 <Expressions>
                     <Expression name="steps_thousands"><![CDATA[[STEP_COUNT] >= 1000]]></Expression>

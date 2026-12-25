@@ -13,9 +13,10 @@ Standalone pure-XML **Watch Face Format v2 (Wear OS 5)** watch face targeting **
 - **Native WFF v2 Wrist-Tilt Motion (0% AOD Overhead)**:
   - **3D Wrist-Tilt Parallax**: Oversized `480×480` portrait backgrounds (`x="-15" y="-15"`) shifted smoothly by `±12px` via `<Gyro>` with zero black edge leaks.
   - **Holographic Foil Tilt Shimmer**: `650×450` diagonal iridescent (`holo_shimmer_acid.png`) and silvery-white glass (`holo_shimmer_mono.png`) overlays sweeping `±130px`. The foil band is a delicate thin glint (~28px wide vs the old cloudy ~220px band), modulating opacity from near-invisible (`3`) when flat up to a refined luxury glint (`52` Acid Pop / `48` Nothing Mono) on wrist tilt — never washing out the portrait.
-- **Two On-Watch Style Presets (`style_preset`)**:
+- **Three On-Watch Style Presets (`style_preset`)**:
   - **Acid Pop** (default): Vibrant portrait, Acid Lime (`#E7FF5B`) hours, slashes & battery bar, Hot Pink (`#FF4F8B`) colon & date dot, iridescent holographic foil shimmer.
   - **Nothing Mono**: Low-saturation industrial monochrome portrait, White (`#FFFFFF`) digits & battery bar, Nothing Red (`#D71921`) colon, date dot & slashes, silvery glass specular shimmer.
+  - **Cyber Telemetry**: Midnight neon-indigo portrait with cyan-magenta foil shimmer, asymmetric left-stacked `ndot` clock framed by HUD corner brackets, dual bottom-up live perimeter arcs (left Cyan `#00F0FF` battery gauge, right Magenta `#FF2A85` step goal gauge), and a proportional switchable **HUD Chip** (`hud_chip`: Seconds / Weather / Heart Rate / AM-PM / Hidden).
 - **Wear OS 5 Safe Zones & Seamless AOD**:
   - Top clearance (`y = 0..54`) keeps Wear OS status icons clear of the date and clock.
   - Identical top header coordinates in Active and Ambient modes, pure `#000000` OLED ambient background, and dimmed pure-typographic `86% / 6420` bottom readout (`alpha="140"`).
@@ -49,5 +50,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 1. Long-press the current watch face on Xiaomi Watch 2 Pro and select **Idol Dot Matrix** (or scroll to **Add more**).
 2. Tap **Customize**:
-   - **Style**: Switch between **Acid Pop** and **Nothing Mono**.
+   - **Style**: Switch between **Acid Pop**, **Nothing Mono**, and **Cyber Telemetry**.
+   - **HUD Chip** *(Cyber Telemetry)*: Switch the proportional chip below the clock between **Seconds**, **Weather**, **Heart Rate**, **AM / PM**, or **Hidden**.
    - **Center Slot**: Todoist is the preferred provider out of the box (day progress + shortcut icon). Assign any other Wear OS complication (Weather, Calendar, Timer, Notifications, Heart Rate, etc.), or leave it empty to show built-in live Wear OS 5 Weather.

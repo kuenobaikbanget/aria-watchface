@@ -4,5 +4,12 @@
     <string name="style_preset_name">Style</string>
     <string name="style_acid_pop">Acid Pop</string>
     <string name="style_nothing_mono">Nothing Mono</string>
+    <string name="style_cyber_telemetry">Cyber Telemetry</string>
+    <string name="hud_chip_name">HUD Chip</string>
+    <string name="hud_chip_seconds">Seconds</string>
+    <string name="hud_chip_weather">Weather</string>
+    <string name="hud_chip_heart_rate">Heart Rate</string>
+    <string name="hud_chip_ampm">AM / PM</string>
+    <string name="hud_chip_off">Hidden</string>
     <string name="complication_slot_center_name">Center Slot</string>
 </resources>
