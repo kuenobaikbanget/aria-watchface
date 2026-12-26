@@ -37,46 +37,131 @@
                 </PartImage>
             </Group>
 
-                    <!-- Clean Perimeter Arc Tracks (Active only; no analog ticks) -->
+                    <!-- Recessed Dark-Glass Perimeter Gauge Housings, Rim Hairlines & Telemetry Scale Ticks (Active only) -->
                     <Group name="cyber_arc_tracks" x="0" y="0" width="450" height="450">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <!-- Left Track: Battery (220° bottom-left -> 320° top-left) -->
-                        <PartDraw x="12" y="12" width="426" height="426">
-                            <Arc centerX="213" centerY="213" width="420" height="420" startAngle="220" endAngle="320" direction="CLOCKWISE">
-                                <Stroke color="#2EFFFFFF" thickness="6" cap="ROUND" />
+                        <!-- Left Gauge Housing & Channel: Battery (220° bottom-left -> 320° top-left, R=208) -->
+                        <PartDraw x="8" y="8" width="434" height="434">
+                            <!-- Dark-glass recessed trough -->
+                            <Arc centerX="217" centerY="217" width="416" height="416" startAngle="220" endAngle="320" direction="CLOCKWISE">
+                                <Stroke color="#C8070A16" thickness="11" cap="ROUND" />
+                            </Arc>
+                            <!-- Subtle inner track slot -->
+                            <Arc centerX="217" centerY="217" width="416" height="416" startAngle="220" endAngle="320" direction="CLOCKWISE">
+                                <Stroke color="#24FFFFFF" thickness="5.5" cap="ROUND" />
+                            </Arc>
+                            <!-- Fine outer cyan bezel hairline (R=214.5) -->
+                            <Arc centerX="217" centerY="217" width="429" height="429" startAngle="220" endAngle="320" direction="CLOCKWISE">
+                                <Stroke color="#4400F0FF" thickness="1" cap="ROUND" />
                             </Arc>
                         </PartDraw>
-                        <!-- Right Track: Steps Goal (40° top-right -> 140° bottom-right) -->
-                        <PartDraw x="12" y="12" width="426" height="426">
-                            <Arc centerX="213" centerY="213" width="420" height="420" startAngle="40" endAngle="140" direction="CLOCKWISE">
-                                <Stroke color="#2EFFFFFF" thickness="6" cap="ROUND" />
+
+                        <!-- Right Gauge Housing & Channel: Steps Goal (40° top-right -> 140° bottom-right, R=208) -->
+                        <PartDraw x="8" y="8" width="434" height="434">
+                            <!-- Dark-glass recessed trough -->
+                            <Arc centerX="217" centerY="217" width="416" height="416" startAngle="40" endAngle="140" direction="CLOCKWISE">
+                                <Stroke color="#C8070A16" thickness="11" cap="ROUND" />
+                            </Arc>
+                            <!-- Subtle inner track slot -->
+                            <Arc centerX="217" centerY="217" width="416" height="416" startAngle="40" endAngle="140" direction="CLOCKWISE">
+                                <Stroke color="#24FFFFFF" thickness="5.5" cap="ROUND" />
+                            </Arc>
+                            <!-- Fine outer magenta bezel hairline (R=214.5) -->
+                            <Arc centerX="217" centerY="217" width="429" height="429" startAngle="40" endAngle="140" direction="CLOCKWISE">
+                                <Stroke color="#44FF2A85" thickness="1" cap="ROUND" />
+                            </Arc>
+                        </PartDraw>
+
+                        <!-- Precision Inner Scale Ticks (0% / 25% / 50% / 75% / 100% along R=197.5..201.5) -->
+                        <PartDraw x="0" y="0" width="450" height="450">
+                            <!-- Left Battery Ticks (220°, 245°, 270°, 295°, 320°) -->
+                            <Line startX="98.0" startY="376.3" endX="95.5" endY="379.4"><Stroke color="#AA00F0FF" thickness="1.5" cap="ROUND" /></Line>
+                            <Line startX="45.1" startY="308.9" endX="42.4" endY="310.2"><Stroke color="#5800F0FF" thickness="1.1" cap="ROUND" /></Line>
+                            <Line startX="27.5" startY="225.0" endX="23.5" endY="225.0"><Stroke color="#AA00F0FF" thickness="1.5" cap="ROUND" /></Line>
+                            <Line startX="45.1" startY="141.1" endX="42.4" endY="139.8"><Stroke color="#5800F0FF" thickness="1.1" cap="ROUND" /></Line>
+                            <Line startX="98.0" startY="73.7" endX="95.5" endY="70.6"><Stroke color="#AA00F0FF" thickness="1.5" cap="ROUND" /></Line>
+                            <!-- Right Steps Ticks (140°, 115°, 90°, 65°, 40°) -->
+                            <Line startX="352.0" startY="376.3" endX="354.5" endY="379.4"><Stroke color="#AAFF2A85" thickness="1.5" cap="ROUND" /></Line>
+                            <Line startX="404.9" startY="308.9" endX="407.6" endY="310.2"><Stroke color="#58FF2A85" thickness="1.1" cap="ROUND" /></Line>
+                            <Line startX="422.5" startY="225.0" endX="426.5" endY="225.0"><Stroke color="#AAFF2A85" thickness="1.5" cap="ROUND" /></Line>
+                            <Line startX="404.9" startY="141.1" endX="407.6" endY="139.8"><Stroke color="#58FF2A85" thickness="1.1" cap="ROUND" /></Line>
+                            <Line startX="352.0" startY="73.7" endX="354.5" endY="70.6"><Stroke color="#AAFF2A85" thickness="1.5" cap="ROUND" /></Line>
+                        </PartDraw>
+                    </Group>
+
+                    <!-- Dual Live Bottom-Up Perimeter Neon Bloom Layer (Active only; soft halo behind core bar) -->
+                    <Group name="cyber_arc_bloom" x="0" y="0" width="450" height="450">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="8" y="8" width="434" height="434">
+                            <Arc centerX="217" centerY="217" width="416" height="416" startAngle="220" endAngle="220" direction="CLOCKWISE">
+                                <Transform
+                                    target="endAngle"
+                                    mode="TO"
+                                    value="220 + clamp([BATTERY_PERCENT], 0, 100)" />
+                                <Stroke color="#3D00F0FF" thickness="11" cap="ROUND" />
+                            </Arc>
+                        </PartDraw>
+                        <PartDraw x="8" y="8" width="434" height="434">
+                            <Arc centerX="217" centerY="217" width="416" height="416" startAngle="140" endAngle="140" direction="CLOCKWISE">
+                                <Transform
+                                    target="startAngle"
+                                    mode="TO"
+                                    value="140 - clamp([STEP_PERCENT], 0, 100)" />
+                                <Stroke color="#3DFF2A85" thickness="11" cap="ROUND" />
                             </Arc>
                         </PartDraw>
                     </Group>
 
-                    <!-- Dual Live Bottom-Up Perimeter Arcs (Dim cleanly in AOD on pure OLED black) -->
-                    <!-- Left Cyan Arc: Battery % rising from 220° upward to 320° -->
-                    <PartDraw x="12" y="12" width="426" height="426">
-                        <Variant mode="AMBIENT" target="alpha" value="85" />
-                        <Arc centerX="213" centerY="213" width="420" height="420" startAngle="220" endAngle="220" direction="CLOCKWISE">
+                    <!-- Dual Live Bottom-Up Perimeter Gradient Core Bars (Dim cleanly in AOD on pure OLED black) -->
+                    <!-- Left Cyan Gradient Arc: Battery % rising from 220° upward to 320° -->
+                    <PartDraw x="8" y="8" width="434" height="434">
+                        <Variant mode="AMBIENT" target="alpha" value="95" />
+                        <Arc centerX="217" centerY="217" width="416" height="416" startAngle="220" endAngle="220" direction="CLOCKWISE">
                             <Transform
                                 target="endAngle"
                                 mode="TO"
                                 value="220 + clamp([BATTERY_PERCENT], 0, 100)" />
-                            <Stroke color="#FF00F0FF" thickness="6" cap="ROUND" />
+                            <Stroke color="#FF00F0FF" thickness="5.5" cap="ROUND">
+                                <LinearGradient startX="40" startY="380" endX="40" endY="54" colors="#FF0084FF #FF00F0FF #FFA6FFFF" positions="0.0 0.55 1.0" />
+                            </Stroke>
                         </Arc>
                     </PartDraw>
-                    <!-- Right Magenta Arc: Step Goal % rising from 140° upward to 40° -->
-                    <PartDraw x="12" y="12" width="426" height="426">
-                        <Variant mode="AMBIENT" target="alpha" value="85" />
-                        <Arc centerX="213" centerY="213" width="420" height="420" startAngle="140" endAngle="140" direction="CLOCKWISE">
+                    <!-- Right Magenta Gradient Arc: Step Goal % rising from 140° upward to 40° -->
+                    <PartDraw x="8" y="8" width="434" height="434">
+                        <Variant mode="AMBIENT" target="alpha" value="95" />
+                        <Arc centerX="217" centerY="217" width="416" height="416" startAngle="140" endAngle="140" direction="CLOCKWISE">
                             <Transform
                                 target="startAngle"
                                 mode="TO"
                                 value="140 - clamp([STEP_PERCENT], 0, 100)" />
-                            <Stroke color="#FFFF2A85" thickness="6" cap="ROUND" />
+                            <Stroke color="#FFFF2A85" thickness="5.5" cap="ROUND">
+                                <LinearGradient startX="394" startY="380" endX="394" endY="54" colors="#FF9E1FFF #FFFF2A85 #FFFF9BCE" positions="0.0 0.55 1.0" />
+                            </Stroke>
                         </Arc>
                     </PartDraw>
+
+                    <!-- Specular Inner Light-Pipe Highlight on Active Progress Bars (Active only) -->
+                    <Group name="cyber_arc_specular" x="0" y="0" width="450" height="450">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="8" y="8" width="434" height="434">
+                            <Arc centerX="217" centerY="217" width="416" height="416" startAngle="220" endAngle="220" direction="CLOCKWISE">
+                                <Transform
+                                    target="endAngle"
+                                    mode="TO"
+                                    value="220 + clamp([BATTERY_PERCENT], 0, 100)" />
+                                <Stroke color="#88FFFFFF" thickness="1.5" cap="ROUND" />
+                            </Arc>
+                        </PartDraw>
+                        <PartDraw x="8" y="8" width="434" height="434">
+                            <Arc centerX="217" centerY="217" width="416" height="416" startAngle="140" endAngle="140" direction="CLOCKWISE">
+                                <Transform
+                                    target="startAngle"
+                                    mode="TO"
+                                    value="140 - clamp([STEP_PERCENT], 0, 100)" />
+                                <Stroke color="#88FFFFFF" thickness="1.5" cap="ROUND" />
+                            </Arc>
+                        </PartDraw>
+                    </Group>
 
                     <!-- Cyber HUD Top Date Capsule (Active only; dark-glass pill + flanking cyan ticks, below Wear OS 5 status-icon safe zone y=0..54) -->
                     <Group name="cyber_date_frame" x="0" y="0" width="450" height="450">
@@ -621,13 +706,19 @@
                         </PartText>
                     </Default>
                 </Condition>
-                <PartDraw x="24" y="34" width="48" height="2">
-                    <RoundRectangle x="0" y="0" width="48" height="2" cornerRadiusX="1" cornerRadiusY="1">
+                <!-- Sleek recessed dark pill track + cyan-to-magenta gradient fill -->
+                <PartDraw x="22" y="34" width="52" height="3">
+                    <RoundRectangle x="0" y="0" width="52" height="3" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                        <Fill color="#99070A16" />
+                    </RoundRectangle>
+                    <RoundRectangle x="0" y="0" width="52" height="3" cornerRadiusX="1.5" cornerRadiusY="1.5">
                         <Transform
                             target="width"
                             mode="TO"
-                            value="clamp(round(48 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000)), 2, 48)" />
-                        <Fill color="#66FFFFFF" />
+                            value="clamp(round(52 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / clamp([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1, 1000000)), 3, 52)" />
+                        <Fill color="#FF00F0FF">
+                            <LinearGradient startX="0" startY="0" endX="52" endY="0" colors="#FF00F0FF #FFFF2A85" positions="0.0 1.0" />
+                        </Fill>
                     </RoundRectangle>
                 </PartDraw>
             </Complication>
