@@ -20,7 +20,7 @@
 
 A lightweight Watch Face Format v2 watch face built for the Xiaomi Watch 2 Pro (46mm round AMOLED), featuring **Aria** from **Zenless Zone Zero** (*Angels of Delusion*).
 
-I wanted a watch face that's actually practical day-to-day — readable telemetry, good battery life, clean AOD — while still letting me look at Aria every time I raise my wrist. The clock sits off to the left so nothing covers her face — priority number one, obviously. Telling time is a close second.
+I wanted a watch face that's actually practical day-to-day, readable telemetry, good battery life, clean AOD.
 
 ## Features
 
