@@ -5,7 +5,7 @@
 
     <application
         android:hasCode="false"
-        android:icon="@drawable/preview_acid"
+        android:icon="@drawable/preview_aria"
         android:label="@string/watch_face_name">
 
         <property

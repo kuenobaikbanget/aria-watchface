@@ -5,32 +5,15 @@
 
     <UserConfigurations>
         <ListConfiguration
-            id="style_preset"
-            displayName="style_preset_name"
-            defaultValue="acid_pop">
-            <ListOption
-                id="acid_pop"
-                displayName="style_acid_pop"
-                icon="ic_style_acid" />
-            <ListOption
-                id="nothing_mono"
-                displayName="style_nothing_mono"
-                icon="ic_style_mono" />
-            <ListOption
-                id="cyber_telemetry"
-                displayName="style_cyber_telemetry"
-                icon="ic_style_cyber" />
-        </ListConfiguration>
-        <ListConfiguration
             id="hud_chip"
             displayName="hud_chip_name"
-            defaultValue="seconds">
-            <ListOption
-                id="seconds"
-                displayName="hud_chip_seconds" />
+            defaultValue="weather">
             <ListOption
                 id="weather"
                 displayName="hud_chip_weather" />
+            <ListOption
+                id="seconds"
+                displayName="hud_chip_seconds" />
             <ListOption
                 id="heart_rate"
                 displayName="hud_chip_heart_rate" />
@@ -44,258 +27,15 @@
     </UserConfigurations>
 
     <Scene backgroundColor="#FF000000">
-        <!-- Style-dependent static full-bleed background (zero gyro for max battery), top header, accent slashes, and gauges -->
-        <ListConfiguration id="style_preset">
-            <!-- Preset 1: Acid Pop (default) -->
-            <ListOption id="acid_pop">
-                <Group name="acid_pop_scene" x="0" y="0" width="450" height="450">
-                    <!-- Static Full-Bleed Portrait Background (zero gyro/accelerometer overhead; fades to OLED black in AOD) -->
-                    <Group name="acid_bg_layer" x="0" y="0" width="450" height="450">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="-15" y="-15" width="480" height="480">
-                            <Image resource="bg_acid" />
-                        </PartImage>
-                    </Group>
-
-                    <!-- Top Date Line (y=57..81, below Wear OS 5 status-icon safe zone y=0..54; fixed coords in Active & AOD, centerX=225) -->
-                    <PartText x="45" y="57" width="360" height="24">
-                        <Variant mode="AMBIENT" target="alpha" value="205" />
-                        <Text align="CENTER">
-                            <Font family="ndot" size="16" color="#FFFF4F8B"><Shadow color="#B8000000" offsetX="0" offsetY="1.5" radius="3">&#x2022;</Shadow></Font><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" letterSpacing="0.08" color="#F8FFFFFF"><Shadow color="#B8000000" offsetX="0" offsetY="1.5" radius="3"> <Upper><Template>%s, %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Upper></Shadow></Font>
-                        </Text>
-                    </PartText>
-
-                    <!-- Dot-Matrix Digital Clock Hours (y=84..160; tabular ndot right-aligned to colon at x=214, fixed coords in Active & AOD) -->
-                    <Condition>
-                        <Expressions>
-                            <Expression name="acid_is_24h">[IS_24_HOUR_MODE]</Expression>
-                        </Expressions>
-                        <Compare expression="acid_is_24h">
-                            <PartText x="84" y="84" width="130" height="76">
-                                <Variant mode="AMBIENT" target="alpha" value="205" />
-                                <Text align="END">
-                                    <Font family="ndot" size="72" color="#FFE7FF5B"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template></Shadow></Font>
-                                </Text>
-                            </PartText>
-                        </Compare>
-                        <Default>
-                            <PartText x="84" y="84" width="130" height="76">
-                                <Variant mode="AMBIENT" target="alpha" value="205" />
-                                <Text align="END">
-                                    <Font family="ndot" size="72" color="#FFE7FF5B"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[HOUR_1_12_Z]" /></Template></Shadow></Font>
-                                </Text>
-                            </PartText>
-                        </Default>
-                    </Condition>
-
-                    <!-- Dot-Matrix Clock Colon: 1Hz subtle alpha pulse (255 vs 110) in Interactive, steady alpha=205 in AOD -->
-                    <Group name="acid_colon_active" x="214" y="84" width="22" height="76">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartText x="0" y="0" width="22" height="76">
-                            <Transform target="alpha" mode="TO" value="([SECOND] % 2 == 0) ? 255 : 110" />
-                            <Text align="CENTER">
-                                <Font family="ndot" size="72" color="#FFFF4F8B"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6">:</Shadow></Font>
-                            </Text>
-                        </PartText>
-                    </Group>
-                    <PartText x="214" y="84" width="22" height="76" alpha="0">
-                        <Variant mode="AMBIENT" target="alpha" value="205" />
-                        <Text align="CENTER">
-                            <Font family="ndot" size="72" color="#FFFF4F8B"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6">:</Shadow></Font>
-                        </Text>
-                    </PartText>
-
-                    <!-- Dot-Matrix Digital Clock Minutes (left-aligned from x=236; exact centerX=225 mirror of Hours) -->
-                    <PartText x="236" y="84" width="130" height="76">
-                        <Variant mode="AMBIENT" target="alpha" value="205" />
-                        <Text align="START">
-                            <Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
-                        </Text>
-                    </PartText>
-
-                    <!-- Subtle centered hairline rule beneath clock (x=177..273, centerX=225; fades out in AOD) -->
-                    <PartDraw x="177" y="158" width="96" height="2">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <Line startX="0" startY="1" endX="96" endY="1">
-                            <Stroke color="#66FFFFFF" thickness="1.2" />
-                        </Line>
-                    </PartDraw>
-
-                    <!-- Pure Typographic Bottom Accent Slashes, White Side Icons & Razor-Thin Battery Progress Bar (Active only; zero boxes/chips) -->
-                    <Group name="acid_bottom_accents" x="0" y="0" width="450" height="450">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="80" y="351" width="18" height="18">
-                            <Image resource="ic_battery_sm" />
-                        </PartImage>
-                        <PartImage x="301" y="351" width="18" height="18">
-                            <Image resource="ic_steps" />
-                        </PartImage>
-                        <!-- Left Slash / (centerX=163, mirrored with Right Slash at centerX=287 around 225; clear of the 96px center slot tap bbox x=177..273) -->
-                        <PartText x="155" y="344" width="16" height="32">
-                            <Text align="CENTER">
-                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFE7FF5B">
-                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">/</Shadow>
-                                </Font>
-                            </Text>
-                        </PartText>
-                        <!-- Right Slash / (centerX=287) -->
-                        <PartText x="279" y="344" width="16" height="32">
-                            <Text align="CENTER">
-                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFE7FF5B">
-                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">/</Shadow>
-                                </Font>
-                            </Text>
-                        </PartText>
-                        <!-- Razor-thin Battery Progress Bar Track (x=155..295, width=140, height=4, dead-centered at 225) -->
-                        <PartDraw x="155" y="386" width="140" height="4">
-                            <RoundRectangle x="0" y="0" width="140" height="4" cornerRadiusX="2" cornerRadiusY="2">
-                                <Fill color="#45FFFFFF" />
-                            </RoundRectangle>
-                        </PartDraw>
-                        <!-- Dynamic Battery Progress Bar Fill (Acid Lime #E7FF5B) -->
-                        <PartDraw x="155" y="386" width="140" height="4">
-                            <RoundRectangle x="0" y="0" width="140" height="4" cornerRadiusX="2" cornerRadiusY="2">
-                                <Transform
-                                    target="width"
-                                    mode="TO"
-                                    value="clamp(round(140 * [BATTERY_PERCENT] / 100), 4, 140)" />
-                                <Fill color="#FFE7FF5B" />
-                            </RoundRectangle>
-                        </PartDraw>
-                    </Group>
-                </Group>
-            </ListOption>
-
-            <!-- Preset 2: Nothing Mono -->
-            <ListOption id="nothing_mono">
-                <Group name="nothing_mono_scene" x="0" y="0" width="450" height="450">
-                    <!-- Static Full-Bleed Monochrome Background (zero gyro/accelerometer overhead) -->
-                    <Group name="mono_bg_layer" x="0" y="0" width="450" height="450">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="-15" y="-15" width="480" height="480">
-                            <Image resource="bg_mono" />
-                        </PartImage>
-                    </Group>
-
-                    <!-- Top Date Line (fixed coords in Active & AOD, centerX=225) -->
-                    <PartText x="45" y="57" width="360" height="24">
-                        <Variant mode="AMBIENT" target="alpha" value="205" />
-                        <Text align="CENTER">
-                            <Font family="ndot" size="16" color="#FFD71921"><Shadow color="#B8000000" offsetX="0" offsetY="1.5" radius="3">&#x2022;</Shadow></Font><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" letterSpacing="0.08" color="#F8FFFFFF"><Shadow color="#B8000000" offsetX="0" offsetY="1.5" radius="3"> <Upper><Template>%s, %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Upper></Shadow></Font>
-                        </Text>
-                    </PartText>
-
-                    <!-- Dot-Matrix Digital Clock Hours (White; fixed coords in Active & AOD) -->
-                    <Condition>
-                        <Expressions>
-                            <Expression name="mono_is_24h">[IS_24_HOUR_MODE]</Expression>
-                        </Expressions>
-                        <Compare expression="mono_is_24h">
-                            <PartText x="84" y="84" width="130" height="76">
-                                <Variant mode="AMBIENT" target="alpha" value="205" />
-                                <Text align="END">
-                                    <Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template></Shadow></Font>
-                                </Text>
-                            </PartText>
-                        </Compare>
-                        <Default>
-                            <PartText x="84" y="84" width="130" height="76">
-                                <Variant mode="AMBIENT" target="alpha" value="205" />
-                                <Text align="END">
-                                    <Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[HOUR_1_12_Z]" /></Template></Shadow></Font>
-                                </Text>
-                            </PartText>
-                        </Default>
-                    </Condition>
-
-                    <!-- Dot-Matrix Clock Colon (Nothing Red): 1Hz subtle alpha pulse in Interactive, steady in AOD -->
-                    <Group name="mono_colon_active" x="214" y="84" width="22" height="76">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartText x="0" y="0" width="22" height="76">
-                            <Transform target="alpha" mode="TO" value="([SECOND] % 2 == 0) ? 255 : 110" />
-                            <Text align="CENTER">
-                                <Font family="ndot" size="72" color="#FFD71921"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6">:</Shadow></Font>
-                            </Text>
-                        </PartText>
-                    </Group>
-                    <PartText x="214" y="84" width="22" height="76" alpha="0">
-                        <Variant mode="AMBIENT" target="alpha" value="205" />
-                        <Text align="CENTER">
-                            <Font family="ndot" size="72" color="#FFD71921"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6">:</Shadow></Font>
-                        </Text>
-                    </PartText>
-
-                    <!-- Dot-Matrix Digital Clock Minutes (White) -->
-                    <PartText x="236" y="84" width="130" height="76">
-                        <Variant mode="AMBIENT" target="alpha" value="205" />
-                        <Text align="START">
-                            <Font family="ndot" size="72" color="#FFFFFFFF"><Shadow color="#D9000000" offsetX="0" offsetY="2" radius="6"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Shadow></Font>
-                        </Text>
-                    </PartText>
-
-                    <!-- Subtle centered hairline rule beneath clock (x=177..273, centerX=225; fades out in AOD) -->
-                    <PartDraw x="177" y="158" width="96" height="2">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <Line startX="0" startY="1" endX="96" endY="1">
-                            <Stroke color="#66FFFFFF" thickness="1.2" />
-                        </Line>
-                    </PartDraw>
-
-                    <!-- Pure Typographic Bottom Accent Slashes (Nothing Red), White Side Icons & Crisp White Battery Progress Bar -->
-                    <Group name="mono_bottom_accents" x="0" y="0" width="450" height="450">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="80" y="351" width="18" height="18">
-                            <Image resource="ic_battery_sm" />
-                        </PartImage>
-                        <PartImage x="301" y="351" width="18" height="18">
-                            <Image resource="ic_steps" />
-                        </PartImage>
-                        <!-- Left Slash / (centerX=163) -->
-                        <PartText x="155" y="344" width="16" height="32">
-                            <Text align="CENTER">
-                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFD71921">
-                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">/</Shadow>
-                                </Font>
-                            </Text>
-                        </PartText>
-                        <!-- Right Slash / (centerX=287) -->
-                        <PartText x="279" y="344" width="16" height="32">
-                            <Text align="CENTER">
-                                <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#FFD71921">
-                                    <Shadow color="#E6000000" offsetX="0" offsetY="1.5" radius="5">/</Shadow>
-                                </Font>
-                            </Text>
-                        </PartText>
-                        <!-- Razor-thin Battery Progress Bar Track (x=155..295, width=140, height=4) -->
-                        <PartDraw x="155" y="386" width="140" height="4">
-                            <RoundRectangle x="0" y="0" width="140" height="4" cornerRadiusX="2" cornerRadiusY="2">
-                                <Fill color="#45FFFFFF" />
-                            </RoundRectangle>
-                        </PartDraw>
-                        <!-- Dynamic Battery Progress Bar Fill (Crisp White #FFFFFF) -->
-                        <PartDraw x="155" y="386" width="140" height="4">
-                            <RoundRectangle x="0" y="0" width="140" height="4" cornerRadiusX="2" cornerRadiusY="2">
-                                <Transform
-                                    target="width"
-                                    mode="TO"
-                                    value="clamp(round(140 * [BATTERY_PERCENT] / 100), 4, 140)" />
-                                <Fill color="#FFFFFFFF" />
-                            </RoundRectangle>
-                        </PartDraw>
-                    </Group>
-                </Group>
-            </ListOption>
-
-            <!-- Preset 3: Cyber Telemetry (Asymmetric HUD + Dual Bottom-Up Perimeter Arcs + Switchable HUD Chip) -->
-            <ListOption id="cyber_telemetry">
-                <Group name="cyber_telemetry_scene" x="0" y="0" width="450" height="450">
+        <!-- Aria HUD (Cyber Telemetry): Static full-bleed background (zero gyro), asymmetric stacked ndot clock, dual bottom-up perimeter arcs, and switchable HUD chip -->
+        <Group name="cyber_telemetry_scene" x="0" y="0" width="450" height="450">
                     <!-- Static Full-Bleed Midnight Neon Background (zero gyro/accelerometer overhead; fades to OLED black in AOD) -->
-                    <Group name="cyber_bg_layer" x="0" y="0" width="450" height="450">
-                        <Variant mode="AMBIENT" target="alpha" value="0" />
-                        <PartImage x="-15" y="-15" width="480" height="480">
-                            <Image resource="bg_cyber" />
-                        </PartImage>
-                    </Group>
+            <Group name="cyber_bg_layer" x="0" y="0" width="450" height="450">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartImage x="0" y="0" width="450" height="450">
+                    <Image resource="bg_cyber" />
+                </PartImage>
+            </Group>
 
                     <!-- Clean Perimeter Arc Tracks (Active only; no analog ticks) -->
                     <Group name="cyber_arc_tracks" x="0" y="0" width="450" height="450">
@@ -720,11 +460,9 @@
                             <Image resource="ic_steps_cyber" />
                         </PartImage>
                     </Group>
-                </Group>
-            </ListOption>
-        </ListConfiguration>
+        </Group>
 
-        <!-- Pure Typographic Bottom Row: Battery & Steps readouts (Active only; style-matched side icons rendered per preset) -->
+        <!-- Pure Typographic Bottom Row: Battery & Steps readouts (Active only; style-matched side icons rendered above) -->
         <Group name="active_bottom_typo_sides" x="0" y="0" width="450" height="450">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <!-- Left Column: Battery percentage (x=102..150, fits 100%) before left slash at centerX=163 -->
